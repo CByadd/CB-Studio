@@ -1,0 +1,24 @@
+diff --git a/node_modules/@ybouane/liquidglass/dist/index.js b/node_modules/@ybouane/liquidglass/dist/index.js
+index 10897f2..b9003dc 100644
+--- a/node_modules/@ybouane/liquidglass/dist/index.js
++++ b/node_modules/@ybouane/liquidglass/dist/index.js
+@@ -2337,6 +2337,7 @@ var LiquidGlass = class _LiquidGlass {
+   _checkGlassSizeChanges() {
+     let changed = false;
+     for (const el of this.glassSet) {
++      if (el.dataset.animating === "true") continue;
+       const w = el.offsetWidth;
+       const h = el.offsetHeight;
+       const last = this._glassLastSize.get(el);
+diff --git a/node_modules/@ybouane/liquidglass/src/LiquidGlass.ts b/node_modules/@ybouane/liquidglass/src/LiquidGlass.ts
+index eb224d2..d8719aa 100644
+--- a/node_modules/@ybouane/liquidglass/src/LiquidGlass.ts
++++ b/node_modules/@ybouane/liquidglass/src/LiquidGlass.ts
+@@ -778,6 +778,7 @@ export class LiquidGlass {
+ 	private _checkGlassSizeChanges(): boolean {
+ 		let changed = false;
+ 		for (const el of this.glassSet) {
++			if (el.dataset.animating === 'true') continue;
+ 			// Use offsetWidth/Height instead of getBoundingClientRect so
+ 			// CSS transforms (e.g. button hover scale) don't trigger
+ 			// false size-change detections and render loops.

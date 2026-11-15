@@ -1,0 +1,116 @@
+/* CB STUDIO — Instrument Design System Token Architecture (Swiss Architectural White) */
+
+:root {
+  color-scheme: light;
+
+  /* =================================================== */
+  /* 01. PRIMITIVES (Swiss Architectural White Palette)  */
+  /* =================================================== */
+  --primitive-ink: #F7F7F5;          /* Warm architectural bond paper canvas */
+  --primitive-graphite-1: #FFFFFF;   /* Pure crisp white surface (cards, panels) */
+  --primitive-graphite-2: #EFEFEA;   /* Soft technical inset surface (code, inputs) */
+  --primitive-graphite-3: #E4E4DC;   /* Interactive hover & selected tabs */
+  
+  --primitive-bone: #0E1013;         /* Deep pitch carbon black (Primary text) */
+  --primitive-bone-muted: #52555E;   /* Architectural drafting graphite (Body text) */
+  --primitive-bone-faint: #828590;   /* Technical pencil (Telemetry, indices) */
+
+  --primitive-rule-subtle: rgba(14, 16, 19, 0.08); /* 8% delicate hairline rule */
+  --primitive-rule-strong: rgba(14, 16, 19, 0.16); /* 16% structural hairline */
+
+  --primitive-signal: #D9381E;       /* Signature Swiss Vermilion (Matches anchor emblem) */
+  --primitive-signal-muted: #B82C15;
+  --primitive-signal-tint: rgba(217, 56, 30, 0.08);
+
+  --primitive-status-active: #15803D;     /* Deep technical green */
+  --primitive-status-beta: #B45309;       /* Deep warm amber */
+  --primitive-status-prototype: #C2410C;  /* Rich terracotta */
+  --primitive-status-production: #1D4ED8; /* Deep technical cobalt */
+  --primitive-status-error: #DC2626;      /* Pure vermilion */
+
+  --primitive-space-1: 4px;
+  --primitive-space-2: 8px;
+  --primitive-space-3: 12px;
+  --primitive-space-4: 16px;
+  --primitive-space-6: 24px;
+  --primitive-space-8: 32px;
+  --primitive-space-12: 48px;
+  --primitive-space-16: 64px;
+  --primitive-space-24: 96px;
+  --primitive-space-32: 128px;
+
+  --primitive-radius-none: 0px;
+  --primitive-radius-sm: 2px;
+  --primitive-radius-md: 4px;
+
+  --primitive-duration-fast: 120ms;
+  --primitive-duration-base: 200ms;
+  --primitive-duration-slow: 320ms;
+  --primitive-ease-decel: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* =================================================== */
+  /* 02. SEMANTICS                                       */
+  /* =================================================== */
+  --bg-page: var(--primitive-ink);
+  --bg-nav: rgba(247, 247, 245, 0.92);
+  --bg-nav-liquid: rgba(247, 247, 245, 0.88);
+  --bg-nav-opaque: rgba(247, 247, 245, 0.97);  /* Morph-freeze fallback — backdrop-filter: none during animation */
+  --glass-specular-top: rgba(255, 255, 255, 0.95);
+  --glass-border-scrolled: rgba(14, 16, 19, 0.08);
+  --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.50) 0%, rgba(255, 255, 255, 0.08) 50%, rgba(217, 56, 30, 0.02) 100%);
+  --shadow-liquid-glass: inset 0 1.5px 0 0 var(--glass-specular-top), inset 0 -1px 0 0 var(--rule-subtle), 0 16px 36px -6px rgba(14, 16, 19, 0.06), 0 4px 12px -2px rgba(14, 16, 19, 0.03);
+  --bg-raised-1: var(--primitive-graphite-1);
+  --bg-raised-2: var(--primitive-graphite-2);
+  --bg-raised-3: var(--primitive-graphite-3);
+
+  --text-primary: var(--primitive-bone);
+  --text-secondary: var(--primitive-bone-muted);
+  --text-tertiary: var(--primitive-bone-faint);
+  --text-muted: var(--primitive-bone-faint);
+
+  --rule-subtle: var(--primitive-rule-subtle);
+  --rule-strong: var(--primitive-rule-strong);
+
+  --accent: var(--primitive-signal);
+  --accent-muted: var(--primitive-signal-muted);
+  --accent-tint: var(--primitive-signal-tint);
+  --accent-contrast: #FFFFFF;
+
+  --focus-ring: var(--primitive-signal);
+
+  --status-active: var(--primitive-status-active);
+  --status-beta: var(--primitive-status-beta);
+  --status-prototype: var(--primitive-status-prototype);
+  --status-production: var(--primitive-status-production);
+  --status-error: var(--primitive-status-error);
+  --status-warning: var(--primitive-status-error);
+
+  /* =================================================== */
+  /* 03. COMPONENT TOKENS                                */
+  /* =================================================== */
+  --btn-primary-bg: #0E1013;
+  --btn-primary-text: #FFFFFF;
+  --btn-secondary-bg: var(--bg-raised-1);
+  --btn-secondary-text: var(--text-primary);
+  --btn-secondary-border: var(--rule-subtle);
+  --btn-secondary-hover-bg: var(--bg-raised-2);
+  --btn-secondary-hover-border: var(--rule-strong);
+
+  --card-bg: var(--bg-raised-1);
+  --card-border: var(--rule-subtle);
+  --card-hover-border: var(--rule-strong);
+
+  --badge-bg: var(--bg-raised-2);
+  --badge-border: var(--rule-subtle);
+
+  --code-bg: var(--bg-raised-2);
+  --code-border: var(--rule-subtle);
+  --code-text: var(--text-primary);
+  --code-comment: var(--text-secondary);
+
+  --metric-numeral: var(--text-primary);
+  --metric-unit: var(--text-secondary);
+
+  --scrollbar-thumb: var(--primitive-graphite-3);
+  --scrollbar-track: var(--bg-page);
+}

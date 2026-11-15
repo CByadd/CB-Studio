@@ -35,8 +35,8 @@ export default function MagneticButton({
     if (!buttonRef.current || disabled) return;
     const { clientX, clientY } = e;
     const { left, top, width, height } = buttonRef.current.getBoundingClientRect();
-    const x = (clientX - (left + width / 2)) * 0.28;
-    const y = (clientY - (top + height / 2)) * 0.28;
+    const x = (clientX - (left + width / 2)) * 0.22;
+    const y = (clientY - (top + height / 2)) * 0.22;
     setPosition({ x, y });
   };
 
@@ -46,19 +46,19 @@ export default function MagneticButton({
 
   const sizeStyles = {
     sm: "px-4 py-2 min-h-[40px] text-xs",
-    md: "px-6 py-3 min-h-[44px] text-sm", // 44px touch target standard
-    lg: "px-8 py-4 min-h-[50px] text-base",
+    md: "px-6 py-3 min-h-[44px] text-xs tracking-[0.08em]",
+    lg: "px-8 py-3.5 min-h-[48px] text-xs tracking-[0.1em]",
   };
 
   const variantStyles = {
     primary:
-      "bg-[#E53935] text-white hover:bg-[#c62828] border border-[#E53935] shadow-[0_0_20px_rgba(229,57,53,0.25)] hover:shadow-[0_0_28px_rgba(229,57,53,0.45)]",
+      "bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] border border-[var(--btn-primary-bg)] hover:opacity-90 font-bold",
     secondary:
-      "bg-[#171717] text-[#F4F4F4] hover:bg-[#202020] border border-white/10 hover:border-white/25",
+      "bg-[var(--btn-secondary-bg)] text-[var(--btn-secondary-text)] border border-[var(--btn-secondary-border)] hover:bg-[var(--btn-secondary-hover-bg)] hover:border-[var(--btn-secondary-hover-border)]",
     outline:
-      "bg-transparent text-[#F4F4F4] hover:text-white border border-white/20 hover:border-[#E53935]",
+      "bg-transparent text-[var(--text-primary)] border border-[var(--rule-subtle)] hover:border-[var(--accent)] hover:text-[var(--accent)]",
     ghost:
-      "bg-transparent text-[#929292] hover:text-[#F4F4F4] hover:bg-white/[0.04]",
+      "bg-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-raised-1)]",
   };
 
   const content = (
@@ -74,18 +74,16 @@ export default function MagneticButton({
         damping: 20,
         scale: { duration: 0.15, ease: "easeOut" },
       }}
-      className={`group relative inline-flex items-center justify-center font-mono font-medium tracking-wider uppercase select-none overflow-hidden transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E53935] focus-visible:ring-offset-2 focus-visible:ring-offset-[#090909] ${
+      className={`group relative inline-flex items-center justify-center font-mono font-medium uppercase select-none overflow-hidden transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-page)] ${
         sizeStyles[size]
-      } ${variantStyles[variant]} ${disabled ? "opacity-50 pointer-events-none cursor-not-allowed" : ""} ${className}`}
+      } ${variantStyles[variant]} ${disabled ? "opacity-40 pointer-events-none cursor-not-allowed" : ""} ${className}`}
     >
       <span className="relative z-10 flex items-center gap-2">
         {children}
         {showArrow && (
-          <ArrowUpRight className="w-4 h-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-150 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         )}
       </span>
-      {/* Subtle hover sweep highlight */}
-      <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent group-hover:translate-x-full transition-transform duration-700 pointer-events-none" />
     </motion.div>
   );
 

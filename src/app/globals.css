@@ -1,121 +1,260 @@
 @import "tailwindcss";
+@import "../styles/tokens.css";
 
 @layer base {
-  :root {
-    --cb-bg: #050508;
-    --cb-bg-sec: #09090E;
-    --cb-surface: #0F0F17;
-    --cb-surface-hover: #161622;
-    --cb-surface-card: #12121C;
-    --cb-text: #F1F1F5;
-    --cb-muted: #9494A8;
-    --cb-muted-dark: #4F4F62;
-    
-    /* Electric AI Accent Palette */
-    --cb-violet: #8B5CF6;
-    --cb-violet-glow: rgba(139, 92, 246, 0.25);
-    --cb-cyan: #06B6D4;
-    --cb-cyan-glow: rgba(6, 182, 212, 0.25);
-    --cb-red: #E53935;
-    --cb-red-glow: rgba(229, 57, 53, 0.20);
-    
-    --cb-border: rgba(255, 255, 255, 0.08);
-    --cb-border-bright: rgba(255, 255, 255, 0.18);
-    --cb-border-ai: rgba(139, 92, 246, 0.3);
-  }
-
   * {
-    border-color: var(--cb-border);
+    border-color: var(--rule-subtle);
     -webkit-tap-highlight-color: transparent;
   }
 
+  html,
   body {
-    background-color: var(--cb-bg);
-    color: var(--cb-text);
-    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
   }
 
-  /* Accessible Keyboard Focus Rings */
+  /* Accessible instrument focus ring */
   :focus-visible {
-    outline: 2px solid #8B5CF6 !important;
-    outline-offset: 3px !important;
+    outline: 2px solid var(--focus-ring) !important;
+    outline-offset: 2px !important;
   }
 }
 
-/* Custom typography classes */
-.font-display {
-  font-family: var(--font-space-grotesk), sans-serif;
+/* ============================================================
+   NAVBAR MORPH — Pure CSS state machine, zero React re-render
+   All transitions are on compositor-only or cheaply-painted
+   properties. backdrop-filter is frozen during morph to
+   prevent GPU stall on every intermediate frame.
+   ============================================================ */
+
+/* BASE: properties that apply in BOTH states (always on header) */
+header[data-nav] {
+  position: fixed;
+  z-index: 50;
+  /* Transition only cheap/compositor properties */
+  transition-property: top, left, right, border-radius, box-shadow, opacity, background-color, border-color;
+  transition-duration: 420ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: top, border-radius, box-shadow;
 }
 
-.font-mono {
-  font-family: var(--font-jetbrains-mono), monospace;
+/* DOCKED state (default / scrolled=false) */
+header[data-nav][data-scrolled="false"] {
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  max-width: 100%;
+  border-radius: 0;
+  border-bottom: 1px solid var(--rule-subtle);
+  background-color: var(--bg-nav);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: none;
+  padding: 16px 0;
+}
+
+/* PILL state (scrolled=true) */
+header[data-nav][data-scrolled="true"] {
+  top: 14px;
+  left: 50%;
+  right: auto;
+  width: calc(100vw - 32px);
+  max-width: 1040px;
+  transform: translateX(-50%);
+  border-radius: 9999px;
+  border: 1px solid var(--glass-border-scrolled);
+  background-color: var(--bg-nav-liquid);
+  backdrop-filter: blur(32px) saturate(180%) contrast(102%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%) contrast(102%);
+  box-shadow: var(--shadow-liquid-glass);
+  padding: 8px 0;
+}
+
+/* FREEZE backdrop-filter during morph — prevents GPU stall on every intermediate frame */
+header[data-nav][data-animating="true"] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  /* Compensate visually with an opaque bg so content doesn't bleed */
+  background-color: var(--bg-nav-opaque) !important;
+  /* Suppress expensive box-shadow repaint mid-morph */
+  transition-property: top, left, right, border-radius, opacity !important;
+}
+
+/* Inner content container data-scrolled binding */
+.nav-inner[data-scrolled="false"] {
+  max-width: 1440px;
+  width: 100%;
+  padding-left: 48px;
+  padding-right: 48px;
+  margin: 0 auto;
+  transition: padding 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-inner[data-scrolled="true"] {
+  max-width: 100%;
+  width: 100%;
+  padding-left: 24px;
+  padding-right: 24px;
+  transition: padding 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Nav-links border-x container */
+.nav-links[data-scrolled="false"] {
+  gap: 32px;
+  padding: 4px 32px;
+  transition: gap 420ms cubic-bezier(0.16, 1, 0.3, 1), padding 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-links[data-scrolled="true"] {
+  gap: 24px;
+  padding: 2px 24px;
+  transition: gap 420ms cubic-bezier(0.16, 1, 0.3, 1), padding 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* CTA button morph */
+.nav-cta[data-scrolled="false"] {
+  padding: 10px 20px;
+  border-radius: 0;
+  font-size: 12px;
+  min-height: 44px;
+  transition: padding 420ms cubic-bezier(0.16, 1, 0.3, 1), border-radius 420ms cubic-bezier(0.16, 1, 0.3, 1), min-height 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-cta[data-scrolled="true"] {
+  padding: 8px 16px;
+  border-radius: 9999px;
+  font-size: 11px;
+  min-height: 36px;
+  transition: padding 420ms cubic-bezier(0.16, 1, 0.3, 1), border-radius 420ms cubic-bezier(0.16, 1, 0.3, 1), min-height 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Glass sheen overlays — fade in/out with opacity (GPU composited) */
+.nav-glass-sheen[data-scrolled="false"] { opacity: 0; transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+.nav-glass-sheen[data-scrolled="true"] { opacity: 1; transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* Legacy class — kept for compat, no longer primary */
+.liquid-glass-scrolled {
+  background-color: var(--bg-nav-liquid);
+  backdrop-filter: blur(32px) saturate(180%) contrast(102%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%) contrast(102%);
+  box-shadow: var(--shadow-liquid-glass);
+}
+
+/* Presentation-grade Typography tokens (Plus Jakarta Sans + JetBrains Mono) */
+.font-display {
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.025em;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
 .font-sans {
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
 }
 
-/* Technical neural grid backgrounds */
-.bg-grid-tech {
-  background-size: 40px 40px;
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Numeric tabular alignment */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Engineering hairline grid & registration backgrounds */
+.bg-grid-instrument {
+  background-size: 32px 32px;
   background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, var(--rule-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--rule-subtle) 1px, transparent 1px);
 }
 
 .bg-grid-dense {
-  background-size: 20px 20px;
+  background-size: 16px 16px;
   background-image: 
-    linear-gradient(to right, rgba(139, 92, 246, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(6, 182, 212, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, var(--rule-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--rule-subtle) 1px, transparent 1px);
 }
 
-.bg-dots-pattern {
-  background-image: radial-gradient(rgba(139, 92, 246, 0.18) 1px, transparent 1px);
-  background-size: 24px 24px;
+/* Instrument Corner Registration Marks */
+.registration-corner-tl {
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 6px;
+  height: 6px;
+  border-top: 1px solid var(--text-primary);
+  border-left: 1px solid var(--text-primary);
+  pointer-events: none;
 }
 
-/* Subtle electric gradient borders */
-.border-gradient-ai {
-  border-image: linear-gradient(to right, rgba(139, 92, 246, 0.5), rgba(6, 182, 212, 0.3)) 1;
+.registration-corner-tr {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 6px;
+  height: 6px;
+  border-top: 1px solid var(--text-primary);
+  border-right: 1px solid var(--text-primary);
+  pointer-events: none;
+}
+
+.registration-corner-bl {
+  position: absolute;
+  bottom: -1px;
+  left: -1px;
+  width: 6px;
+  height: 6px;
+  border-bottom: 1px solid var(--text-primary);
+  border-left: 1px solid var(--text-primary);
+  pointer-events: none;
+}
+
+.registration-corner-br {
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: 6px;
+  height: 6px;
+  border-bottom: 1px solid var(--text-primary);
+  border-right: 1px solid var(--text-primary);
+  pointer-events: none;
 }
 
 /* Gaussian Reveal effect classes */
 @keyframes gaussianRevealAnim {
   0% {
-    filter: blur(24px);
+    filter: blur(16px);
     opacity: 0;
-    transform: scale(1.04) translateY(12px);
+    transform: translateY(8px);
   }
   100% {
     filter: blur(0px);
     opacity: 1;
-    transform: scale(1) translateY(0);
+    transform: translateY(0);
   }
 }
 
 .gaussian-reveal-active {
-  animation: gaussianRevealAnim 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: gaussianRevealAnim 0.32s var(--primitive-ease-decel) forwards;
 }
 
-/* Custom scrollbar */
+/* Instrument Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 4px;
+  height: 4px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #050508;
+  background: var(--bg-page);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1c1c28;
-  border-radius: 3px;
+  background: var(--bg-raised-3);
+  border-radius: var(--primitive-radius-none);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #8B5CF6;
+  background: var(--accent);
 }
 
 /* Respect prefers-reduced-motion */

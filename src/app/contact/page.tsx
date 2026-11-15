@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowUpRight, CheckCircle2, Mail, Lock, AlertCircle, Brain, Server } from "lucide-react";
+import { CheckCircle2, Mail, Lock, AlertCircle } from "lucide-react";
 import SectionHeader from "@/components/ui/SectionHeader";
 import MagneticButton from "@/components/motion/MagneticButton";
 
@@ -61,7 +61,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="w-full pt-28 md:pt-36 pb-24 px-6 md:px-12 max-w-[1440px] mx-auto bg-[#050508]">
+    <div className="w-full pt-28 md:pt-36 pb-24 px-6 md:px-12 max-w-[1440px] mx-auto bg-[var(--bg-page)] text-[var(--text-primary)]">
       {/* Header */}
       <SectionHeader
         number="06"
@@ -75,29 +75,29 @@ export default function ContactPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 my-12">
         {/* Left Column: Form */}
         <div className="lg:col-span-8">
-          <div className="p-8 md:p-12 bg-[#0c0c14] border border-white/10 relative font-sans">
+          <div className="p-8 md:p-12 bg-[var(--bg-raised-1)] border border-[var(--rule-subtle)] relative font-sans">
             {isSubmitted ? (
               <div className="py-12 text-center flex flex-col items-center" role="status" aria-live="polite">
-                <div className="w-16 h-16 rounded-full bg-[#8B5CF6]/10 border border-[#8B5CF6] flex items-center justify-center mb-6">
-                  <CheckCircle2 className="w-8 h-8 text-[#06B6D4]" />
+                <div className="w-16 h-16 rounded-full border border-[var(--accent)] flex items-center justify-center mb-6">
+                  <CheckCircle2 className="w-8 h-8 text-[var(--accent)]" />
                 </div>
 
-                <span className="font-mono text-xs uppercase tracking-widest text-[#8B5CF6] mb-2 font-bold">
+                <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent)] mb-2 font-semibold">
                   TRANSMISSION RECEIVED // 200 OK
                 </span>
 
-                <h3 className="font-display text-3xl font-extrabold uppercase tracking-tight text-white mb-4">
+                <h3 className="font-display text-3xl font-bold uppercase tracking-tight text-[var(--text-primary)] mb-4">
                   AI Dossier Dispatched Successfully
                 </h3>
 
-                <p className="text-sm text-[#9494A8] max-w-md mb-6 leading-relaxed">
+                <p className="text-sm text-[var(--text-secondary)] max-w-md mb-6 leading-relaxed">
                   Your project dossier has been logged into our encrypted engineering queue. A lead
                   architect will review your technical requirements and respond directly within 24 hours.
                 </p>
 
-                <div className="p-4 bg-[#141422] border border-white/10 font-mono text-xs text-[#9494A8] mb-8">
+                <div className="p-4 bg-[var(--bg-raised-2)] border border-[var(--rule-subtle)] font-mono text-xs text-[var(--text-secondary)] mb-8">
                   <span>DISPATCH REFERENCE: </span>
-                  <span className="text-[#06B6D4] font-bold">{referenceCode}</span>
+                  <span className="text-[var(--accent)] font-bold">{referenceCode}</span>
                 </div>
 
                 <MagneticButton
@@ -115,7 +115,6 @@ export default function ContactPage() {
                   variant="outline"
                   size="md"
                   showArrow={false}
-                  className="border-white/20 hover:border-[#8B5CF6]"
                 >
                   SUBMIT ANOTHER INQUIRY
                 </MagneticButton>
@@ -125,9 +124,9 @@ export default function ContactPage() {
                 {errorMessage && (
                   <div
                     role="alert"
-                    className="p-4 bg-[#8D1717]/20 border border-[#E53935] flex items-center gap-3 text-xs text-white font-mono"
+                    className="p-4 bg-[var(--bg-raised-2)] border border-[var(--status-warning)] flex items-center gap-3 text-xs text-[var(--status-warning)] font-mono"
                   >
-                    <AlertCircle className="w-4 h-4 text-[#E53935] flex-shrink-0" />
+                    <AlertCircle className="w-4 h-4 flex-shrink-0" />
                     <span>{errorMessage}</span>
                   </div>
                 )}
@@ -137,7 +136,7 @@ export default function ContactPage() {
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="block font-mono text-xs uppercase tracking-wider text-[#9494A8] mb-2"
+                      className="block font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-2"
                     >
                       YOUR NAME *
                     </label>
@@ -148,14 +147,14 @@ export default function ContactPage() {
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="e.g. Elena Rostova"
-                      className="w-full min-h-[48px] bg-[#141422] border border-white/10 focus:border-[#8B5CF6] focus:outline-none px-4 py-3 text-sm text-white font-sans transition-colors cursor-text"
+                      className="w-full min-h-[48px] bg-[var(--bg-raised-2)] border border-[var(--rule-subtle)] focus:border-[var(--accent)] focus:outline-none px-4 py-3 text-sm text-[var(--text-primary)] font-sans transition-colors cursor-text"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="block font-mono text-xs uppercase tracking-wider text-[#9494A8] mb-2"
+                      className="block font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-2"
                     >
                       WORK EMAIL *
                     </label>
@@ -166,7 +165,7 @@ export default function ContactPage() {
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="e.g. elena@enterprise.ai"
-                      className="w-full min-h-[48px] bg-[#141422] border border-white/10 focus:border-[#8B5CF6] focus:outline-none px-4 py-3 text-sm text-white font-sans transition-colors cursor-text"
+                      className="w-full min-h-[48px] bg-[var(--bg-raised-2)] border border-[var(--rule-subtle)] focus:border-[var(--accent)] focus:outline-none px-4 py-3 text-sm text-[var(--text-primary)] font-sans transition-colors cursor-text"
                     />
                   </div>
                 </div>
@@ -175,7 +174,7 @@ export default function ContactPage() {
                 <div>
                   <label
                     htmlFor="contact-company"
-                    className="block font-mono text-xs uppercase tracking-wider text-[#9494A8] mb-2"
+                    className="block font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-2"
                   >
                     COMPANY OR ORGANIZATION
                   </label>
@@ -185,13 +184,13 @@ export default function ContactPage() {
                     value={formData.company}
                     onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                     placeholder="e.g. Global Autonomous Systems"
-                    className="w-full min-h-[48px] bg-[#141422] border border-white/10 focus:border-[#8B5CF6] focus:outline-none px-4 py-3 text-sm text-white font-sans transition-colors cursor-text"
+                    className="w-full min-h-[48px] bg-[var(--bg-raised-2)] border border-[var(--rule-subtle)] focus:border-[var(--accent)] focus:outline-none px-4 py-3 text-sm text-[var(--text-primary)] font-sans transition-colors cursor-text"
                   />
                 </div>
 
                 {/* Project Category Select */}
                 <div>
-                  <span className="block font-mono text-xs uppercase tracking-wider text-[#9494A8] mb-3">
+                  <span className="block font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-3">
                     PRIMARY AI &amp; TECHNOLOGY DISCIPLINE *
                   </span>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2" role="group" aria-label="Primary Discipline">
@@ -205,8 +204,8 @@ export default function ContactPage() {
                           onClick={() => setFormData({ ...formData, category: cat })}
                           className={`p-3 min-h-[44px] border font-mono text-xs text-left uppercase transition-all cursor-pointer ${
                             isSelected
-                              ? "bg-[#1c1c30] border-[#8B5CF6] text-white shadow-[0_0_14px_rgba(139,92,246,0.3)]"
-                              : "bg-[#141422] border-white/5 text-[#9494A8] hover:border-white/20 hover:text-white"
+                              ? "bg-[var(--bg-raised-3)] border-[var(--accent)] text-[var(--text-primary)] font-semibold"
+                              : "bg-[var(--bg-raised-2)] border-[var(--rule-subtle)] text-[var(--text-secondary)] hover:border-[var(--rule-strong)] hover:text-[var(--text-primary)]"
                           }`}
                         >
                           {cat}
@@ -218,7 +217,7 @@ export default function ContactPage() {
 
                 {/* Budget Range */}
                 <div>
-                  <span className="block font-mono text-xs uppercase tracking-wider text-[#9494A8] mb-3">
+                  <span className="block font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-3">
                     ESTIMATED BUDGET SCOPE
                   </span>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2" role="group" aria-label="Estimated Budget">
@@ -232,8 +231,8 @@ export default function ContactPage() {
                           onClick={() => setFormData({ ...formData, budget: b })}
                           className={`p-3 min-h-[44px] border font-mono text-xs text-center transition-all cursor-pointer ${
                             isSelected
-                              ? "bg-[#1c1c30] border-[#06B6D4] text-white shadow-[0_0_14px_rgba(6,182,212,0.3)]"
-                              : "bg-[#141422] border-white/5 text-[#9494A8] hover:border-white/20 hover:text-white"
+                              ? "bg-[var(--bg-raised-3)] border-[var(--accent)] text-[var(--text-primary)] font-semibold"
+                              : "bg-[var(--bg-raised-2)] border-[var(--rule-subtle)] text-[var(--text-secondary)] hover:border-[var(--rule-strong)] hover:text-[var(--text-primary)]"
                           }`}
                         >
                           {b}
@@ -247,7 +246,7 @@ export default function ContactPage() {
                 <div>
                   <label
                     htmlFor="contact-description"
-                    className="block font-mono text-xs uppercase tracking-wider text-[#9494A8] mb-2"
+                    className="block font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-2"
                   >
                     AI REQUIREMENTS &amp; ARCHITECTURAL SCOPE *
                   </label>
@@ -258,13 +257,13 @@ export default function ContactPage() {
                     value={formData.description}
                     onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                     placeholder="Describe your AI objectives (e.g. private RAG system, autonomous multi-agent swarm, custom fine-tuning), existing GPU/cloud stack, compliance constraints, and expected timelines..."
-                    className="w-full bg-[#141422] border border-white/10 focus:border-[#8B5CF6] focus:outline-none p-4 text-sm text-white font-sans transition-colors resize-y cursor-text"
+                    className="w-full bg-[var(--bg-raised-2)] border border-[var(--rule-subtle)] focus:border-[var(--accent)] focus:outline-none p-4 text-sm text-[var(--text-primary)] font-sans transition-colors resize-y cursor-text"
                   />
                 </div>
 
                 {/* Submit Action */}
-                <div className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/10">
-                  <span className="font-mono text-[10px] text-[#9494A8]">
+                <div className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[var(--rule-subtle)]">
+                  <span className="font-mono text-[10px] text-[var(--text-muted)]">
                     STRICT NDA HONORED // ZERO PROPRIETARY DATA RESELLING
                   </span>
 
@@ -273,7 +272,6 @@ export default function ContactPage() {
                     variant="primary"
                     size="lg"
                     disabled={isSubmitting}
-                    className="bg-[#8B5CF6] hover:bg-[#7C3AED] border-[#8B5CF6] shadow-[0_0_24px_rgba(139,92,246,0.35)]"
                   >
                     {isSubmitting ? "TRANSMITTING..." : "SUBMIT ARCHITECTURAL INQUIRY"}
                   </MagneticButton>
@@ -286,61 +284,61 @@ export default function ContactPage() {
         {/* Right Column: Studio Information & Direct Comms */}
         <div className="lg:col-span-4 space-y-8 font-mono text-xs">
           {/* Direct Contact Card */}
-          <div className="p-8 bg-[#0c0c14] border border-white/10">
-            <h4 className="text-white font-bold uppercase tracking-widest mb-4 flex items-center gap-2">
-              <Mail className="w-4 h-4 text-[#8B5CF6]" />
+          <div className="p-8 bg-[var(--bg-raised-1)] border border-[var(--rule-subtle)]">
+            <h4 className="text-[var(--text-primary)] font-bold uppercase tracking-widest mb-4 flex items-center gap-2">
+              <Mail className="w-4 h-4 text-[var(--accent)]" />
               DIRECT TRANSMISSION
             </h4>
-            <p className="text-[#9494A8] font-sans leading-relaxed mb-4 text-xs">
+            <p className="text-[var(--text-secondary)] font-sans leading-relaxed mb-4 text-xs">
               For direct security disclosures, urgent RFP documents, or confidential architecture inquiries:
             </p>
             <a
               href="mailto:contact@cbstudio.engineering"
-              className="text-[#F1F1F5] hover:text-[#06B6D4] transition-colors font-mono text-xs font-semibold block pb-2 border-b border-white/10 focus-visible:outline-none"
+              className="text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors font-mono text-xs font-semibold block pb-2 border-b border-[var(--rule-subtle)] focus-visible:outline-none"
             >
               contact@cbstudio.engineering
             </a>
 
-            <div className="mt-6 space-y-2 text-[#9494A8]">
+            <div className="mt-6 space-y-2 text-[var(--text-secondary)]">
               <div className="flex justify-between">
                 <span>OPERATING MODEL:</span>
-                <span className="text-white">Founder-Led</span>
+                <span className="text-[var(--text-primary)]">Founder-Led</span>
               </div>
               <div className="flex justify-between">
                 <span>RESPONSE WINDOW:</span>
-                <span className="text-white">&lt;24 Business Hours</span>
+                <span className="text-[var(--text-primary)]">&lt;24 Business Hours</span>
               </div>
               <div className="flex justify-between">
                 <span>ENGAGEMENT:</span>
-                <span className="text-[#06B6D4]">Global Remote</span>
+                <span className="text-[var(--accent)]">Global Remote</span>
               </div>
             </div>
           </div>
 
           {/* Secure Communications & PGP */}
-          <div className="p-8 bg-[#0c0c14] border border-white/10">
-            <h4 className="text-white font-bold uppercase tracking-widest mb-4 flex items-center gap-2">
-              <Lock className="w-4 h-4 text-[#06B6D4]" />
+          <div className="p-8 bg-[var(--bg-raised-1)] border border-[var(--rule-subtle)]">
+            <h4 className="text-[var(--text-primary)] font-bold uppercase tracking-widest mb-4 flex items-center gap-2">
+              <Lock className="w-4 h-4 text-[var(--accent)]" />
               SECURE COMMUNICATIONS
             </h4>
-            <p className="text-[#9494A8] font-sans text-xs leading-relaxed mb-4">
+            <p className="text-[var(--text-secondary)] font-sans text-xs leading-relaxed mb-4">
               We support PGP-encrypted communication for sensitive AI models, proprietary dataset disclosures, and cybersecurity inquiries.
             </p>
-            <div className="p-3 bg-[#06060a] border border-white/5 font-mono text-[10px] text-[#9494A8] break-all">
+            <div className="p-3 bg-[var(--bg-raised-2)] border border-[var(--rule-subtle)] font-mono text-[10px] text-[var(--text-muted)] break-all">
               PGP FINGERPRINT: <br />
-              <span className="text-[#8B5CF6]">
+              <span className="text-[var(--accent)]">
                 CB84 9F20 18E2 47BA 9102 3341 E539 3509 0909 D402
               </span>
             </div>
           </div>
 
           {/* Studio Telemetry */}
-          <div className="p-6 bg-[#0c0c14] border border-white/10">
-            <div className="flex items-center gap-2 text-[#10B981] mb-2 font-bold">
-              <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
+          <div className="p-6 bg-[var(--bg-raised-1)] border border-[var(--rule-subtle)]">
+            <div className="flex items-center gap-2 text-[var(--status-active)] mb-2 font-bold">
+              <span className="w-2 h-2 rounded-full bg-[var(--status-active)] animate-pulse" />
               <span>CAPACITY STATUS: AVAILABLE</span>
             </div>
-            <p className="text-[#9494A8] font-sans text-xs leading-relaxed">
+            <p className="text-[var(--text-secondary)] font-sans text-xs leading-relaxed">
               We deliberately cap concurrent enterprise client engagements to maintain our obsessive standard of code
               craft and technical execution.
             </p>

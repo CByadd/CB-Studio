@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
 
 interface GaussianRevealProps {
@@ -18,35 +18,44 @@ export default function GaussianReveal({
   children,
   className = "",
   delay = 0,
-  duration = 0.85,
-  blurFrom = 24,
-  scaleFrom = 1.04,
-  yOffset = 14,
+  duration = 0.45,
+  blurFrom = 0,
+  scaleFrom = 1.01,
+  yOffset = 8,
   once = true,
 }: GaussianRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once, margin: "-10% 0px -10% 0px" });
+  const isInView = useInView(ref, { once });
+  const [isReady, setIsReady] = useState(false);
+
+  useEffect(() => {
+    if (ref.current) {
+      const rect = ref.current.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        setIsReady(true);
+      }
+    }
+  }, []);
+
+  const shouldAnimate = isInView || isReady;
 
   return (
     <motion.div
       ref={ref}
-      className={`relative will-change-[filter,transform,opacity] ${className}`}
+      className={`relative will-change-[transform,opacity] ${className}`}
       initial={{
-        filter: `blur(${blurFrom}px)`,
         opacity: 0,
         scale: scaleFrom,
         y: yOffset,
       }}
       animate={
-        isInView
+        shouldAnimate
           ? {
-              filter: "blur(0px)",
               opacity: 1,
               scale: 1,
               y: 0,
             }
           : {
-              filter: `blur(${blurFrom}px)`,
               opacity: 0,
               scale: scaleFrom,
               y: yOffset,
@@ -55,13 +64,7 @@ export default function GaussianReveal({
       transition={{
         duration,
         delay,
-        ease: [0.16, 1, 0.3, 1], // Swiss-style easeOutExpo
-      }}
-      style={{
-        maskImage:
-          "radial-gradient(ellipse at center, rgba(0,0,0,1) 85%, rgba(0,0,0,0.85) 100%)",
-        WebkitMaskImage:
-          "radial-gradient(ellipse at center, rgba(0,0,0,1) 85%, rgba(0,0,0,0.85) 100%)",
+        ease: [0.16, 1, 0.3, 1],
       }}
     >
       {children}

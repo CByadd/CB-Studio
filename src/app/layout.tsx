@@ -1,71 +1,45 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import "@/styles/tokens.css";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import CustomCursor from "@/components/motion/CustomCursor";
 import ScrollProgress from "@/components/motion/ScrollProgress";
+import SmoothScroll from "@/components/motion/SmoothScroll";
 
-const inter = Inter({
-  variable: "--font-inter",
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-sans",
   subsets: ["latin"],
   display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  display: "swap",
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+  variable: "--font-mono",
   subsets: ["latin"],
   display: "swap",
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "CB STUDIO — Advanced Technology & Engineering",
+  title: "CB STUDIO — Advanced AI & LLM Engineering Studio",
   description:
-    "Independent, founder-led technology engineering studio developing intelligent systems, advanced software, AI infrastructure, secure digital environments and immersive experiences. DESIGN. DEVELOP. SECURE. DEPLOY.",
+    "Independent, founder-led AI engineering studio developing sovereign LLM infrastructure, deterministic RAG architectures, multi-agent swarms, and secure digital environments.",
   keywords: [
     "CB STUDIO",
-    "Technology Engineering",
-    "AI & LLM Engineering",
-    "Cloud Architecture",
-    "DevOps",
-    "Cybersecurity",
-    "Software Engineering",
-    "Interactive 3D",
-    "Infrastructure Security",
+    "AI Engineering",
+    "LLM Infrastructure",
+    "Enterprise RAG",
+    "Multi-Agent Swarms",
+    "GPU DevOps",
+    "Linux Kernel Security",
+    "Sovereign AI",
   ],
   authors: [{ name: "CB STUDIO" }],
   creator: "CB STUDIO",
   publisher: "CB STUDIO",
   metadataBase: new URL("https://cbstudio.engineering"),
-  openGraph: {
-    title: "CB STUDIO — Advanced Technology & Engineering",
-    description:
-      "Independent technology engineering studio developing intelligent systems, advanced software, AI infrastructure, and secure digital environments.",
-    url: "https://cbstudio.engineering",
-    siteName: "CB STUDIO",
-    images: [
-      {
-        url: "/images/cb-studio-logo-original.png",
-        width: 1024,
-        height: 576,
-        alt: "CB STUDIO — Advanced Technology & Engineering",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "CB STUDIO — Advanced Technology & Engineering",
-    description: "DESIGN. DEVELOP. SECURE. DEPLOY.",
-    images: ["/images/cb-studio-logo-original.png"],
-  },
   icons: {
     icon: "/images/cb-emblem.png",
     shortcut: "/images/cb-emblem.png",
@@ -81,9 +55,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} scroll-smooth dark`}
+      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} scroll-smooth`}
     >
-      <body className="min-h-screen bg-[#090909] text-[#F4F4F4] font-sans antialiased selection:bg-[#E53935] selection:text-white flex flex-col relative overflow-x-hidden">
+      <body className="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)] font-sans antialiased selection:bg-[var(--accent)] selection:text-[var(--accent-contrast)] flex flex-col relative overflow-x-hidden">
+        <SmoothScroll />
         <ScrollProgress />
         <CustomCursor />
         <Navbar />

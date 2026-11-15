@@ -155,81 +155,79 @@ export default function TechDiagram({ type, title, className = "" }: TechDiagram
   const current = type === "mesh" ? configs.security : configs[type];
 
   return (
-    <div className={`p-6 md:p-8 bg-[#111111] border border-white/10 relative overflow-hidden font-mono ${className}`}>
-      {/* Background scanline subtle accent */}
-      <div className="absolute inset-0 bg-grid-dense opacity-30 pointer-events-none" />
+    <div className={`p-6 md:p-8 bg-[var(--bg-raised-1)] border border-[var(--rule-subtle)] relative font-mono ${className}`}>
+      {/* Corner Registration Marks */}
+      <div className="registration-corner-tl" />
+      <div className="registration-corner-tr" />
+      <div className="registration-corner-bl" />
+      <div className="registration-corner-br" />
 
       {/* Schematic Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-white/10 gap-3 relative z-10">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[var(--rule-subtle)] gap-3 relative z-10">
         <div>
-          <span className="text-[10px] uppercase tracking-widest text-[#E53935] block mb-1">
+          <span className="text-[10px] uppercase tracking-widest text-[var(--accent)] block mb-1">
             ARCHITECTURAL SPECIFICATION
           </span>
-          <h4 className="text-sm md:text-base font-bold text-white tracking-wide">
+          <h4 className="text-sm md:text-base font-bold text-[var(--text-primary)] tracking-wide font-display">
             {title || current.name}
           </h4>
         </div>
 
-        <div className="flex items-center gap-2 text-[10px] text-[#929292]">
-          <span className="w-2 h-2 rounded-full bg-[#E53935] animate-pulse" />
-          <span>LIVE ARCHITECTURE SCHEMATIC</span>
+        <div className="flex items-center gap-2 text-[10px] text-[var(--text-secondary)]">
+          <span className="w-1.5 h-1.5 bg-[var(--accent)]" />
+          <span>VALIDATED ARCHITECTURE</span>
         </div>
       </div>
 
       {/* Interactive Process Flow Nodes */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 my-8 relative z-10">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 my-6 relative z-10">
         {current.nodes.map((node, idx) => {
           const Icon = node.icon;
           const isSelected = activeStep === idx;
           return (
-            <motion.div
+            <div
               key={node.id}
               onClick={() => setActiveStep(idx)}
-              className={`p-4 cursor-pointer transition-all duration-200 border ${
+              className={`p-4 cursor-pointer transition-colors duration-150 border ${
                 isSelected
-                  ? "bg-[#171717] border-[#E53935] shadow-[0_0_20px_rgba(229,57,53,0.18)]"
-                  : "bg-[#0d0d0d] border-white/5 hover:border-white/20"
+                  ? "bg-[var(--bg-raised-2)] border-[var(--accent)] text-[var(--text-primary)]"
+                  : "bg-[var(--bg-page)] border-[var(--rule-subtle)] text-[var(--text-secondary)] hover:border-[var(--rule-strong)] hover:text-[var(--text-primary)]"
               }`}
-              whileHover={{ y: -2 }}
             >
-              <div className="flex items-center justify-between mb-3">
-                <Icon
-                  className={`w-4 h-4 ${
-                    isSelected ? "text-[#E53935]" : "text-[#929292]"
-                  }`}
-                />
-                <span className="text-[9px] text-[#929292]">
+              <div className="flex items-center justify-between mb-2">
+                <Icon className={`w-4 h-4 ${isSelected ? "text-[var(--accent)]" : "text-[var(--text-secondary)]"}`} />
+                <span className="text-[9px] text-[var(--text-secondary)]">
                   0{idx + 1}/04
                 </span>
               </div>
-              <div className="text-xs font-bold text-white mb-1">{node.label}</div>
-              <div className="text-[11px] text-[#E53935] mb-2">{node.sub}</div>
-              <p className="text-[11px] text-[#929292] font-sans leading-relaxed line-clamp-2">
+              <div className="text-xs font-bold text-[var(--text-primary)] mb-1 font-display">{node.label}</div>
+              <div className="text-[10px] text-[var(--accent)] mb-2">{node.sub}</div>
+              <p className="text-[11px] text-[var(--text-secondary)] font-sans leading-relaxed line-clamp-2">
                 {node.detail}
               </p>
-            </motion.div>
+            </div>
           );
         })}
       </div>
 
       {/* Expanded Active Node Detail Box */}
-      <div className="p-4 bg-[#171717] border-l-2 border-[#E53935] border-y border-r border-white/5 relative z-10 mb-6">
-        <div className="flex items-center gap-2 text-xs text-white font-bold mb-1">
+      <div className="p-4 bg-[var(--bg-raised-2)] border-l-2 border-[var(--accent)] border-y border-r border-[var(--rule-subtle)] relative z-10 mb-4">
+        <div className="flex items-center gap-2 text-xs text-[var(--text-primary)] font-bold mb-1">
           <span>ACTIVE NODE: {current.nodes[activeStep].label}</span>
-          <ArrowRight className="w-3.5 h-3.5 text-[#E53935]" />
-          <span className="text-[#929292] font-normal font-sans">
+          <ArrowRight className="w-3.5 h-3.5 text-[var(--accent)]" />
+          <span className="text-[var(--text-secondary)] font-normal font-sans">
             {current.nodes[activeStep].sub}
           </span>
         </div>
-        <p className="text-xs text-[#929292] font-sans leading-relaxed">
+        <p className="text-xs text-[var(--text-secondary)] font-sans leading-relaxed">
           {current.nodes[activeStep].detail}
         </p>
       </div>
 
-      {/* Live Telemetry Bar */}
-      <div className="flex items-center justify-between text-[10px] text-[#929292] border-t border-white/10 pt-4 relative z-10">
-        <span className="text-white/60">{current.telemetry}</span>
-        <span className="hidden sm:inline text-[#E53935]">STATE: VALIDATED</span>
+      {/* Telemetry Bar */}
+      <div className="flex items-center justify-between text-[10px] text-[var(--text-secondary)] border-t border-[var(--rule-subtle)] pt-3 relative z-10">
+        <span className="tabular-nums">{current.telemetry}</span>
+        <span className="hidden sm:inline text-[var(--accent)]">STATE: VERIFIED</span>
       </div>
     </div>
   );

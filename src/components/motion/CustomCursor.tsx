@@ -69,7 +69,7 @@ export default function CustomCursor() {
     <>
       {/* Center pinpoint dot */}
       <motion.div
-        className="fixed top-0 left-0 w-2 h-2 rounded-full bg-[#06B6D4] pointer-events-none z-[9999] mix-blend-screen shadow-[0_0_8px_#06B6D4]"
+        className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full bg-[var(--accent)] pointer-events-none z-[9999]"
         style={{
           x: mouseX,
           y: mouseY,
@@ -80,7 +80,7 @@ export default function CustomCursor() {
 
       {/* Outer trailing precision ring */}
       <motion.div
-        className="fixed top-0 left-0 rounded-full border border-white/20 pointer-events-none z-[9998] transition-colors duration-200"
+        className="fixed top-0 left-0 rounded-full border border-[var(--rule-subtle)] pointer-events-none z-[9998] transition-colors duration-200"
         style={{
           x: springX,
           y: springY,
@@ -88,17 +88,15 @@ export default function CustomCursor() {
           translateY: "-50%",
         }}
         animate={{
-          width: isHoveringLink ? 48 : isHoveringCard ? 64 : 26,
-          height: isHoveringLink ? 48 : isHoveringCard ? 64 : 26,
+          width: isHoveringLink ? 36 : isHoveringCard ? 48 : 22,
+          height: isHoveringLink ? 36 : isHoveringCard ? 48 : 22,
           borderColor: isHoveringLink
-            ? "rgba(139, 92, 246, 0.8)"
+            ? "var(--accent)"
             : isHoveringCard
-            ? "rgba(6, 182, 212, 0.5)"
-            : "rgba(255, 255, 255, 0.2)",
+            ? "var(--rule-strong)"
+            : "var(--rule-subtle)",
           backgroundColor: isHoveringLink
-            ? "rgba(139, 92, 246, 0.10)"
-            : isHoveringCard
-            ? "rgba(6, 182, 212, 0.05)"
+            ? "var(--bg-active)"
             : "transparent",
         }}
         transition={{ type: "spring", stiffness: 350, damping: 25 }}

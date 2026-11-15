@@ -1,23 +1,19 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
-import { ArrowUpRight, CheckCircle2, AlertCircle, Terminal, Layers, Cpu, Database, Activity, Play } from "lucide-react";
+import { CheckCircle2, Play } from "lucide-react";
 import SectionHeader from "@/components/ui/SectionHeader";
 import TechDiagram from "@/components/ui/TechDiagram";
-import GaussianReveal from "@/components/motion/GaussianReveal";
 import MagneticButton from "@/components/motion/MagneticButton";
-import { PRODUCTS, ProductSystem } from "@/components/data/products";
+import { PRODUCTS } from "@/components/data/products";
 
 export default function ProductsPage() {
   const [activeProduct, setActiveProduct] = useState<string>("cb-knowledge");
   const [interactiveOutput, setInteractiveOutput] = useState<string>("");
-  const [isSimulating, setIsSimulating] = useState<boolean>(false);
 
   const selectedProduct = PRODUCTS.find((p) => p.id === activeProduct) || PRODUCTS[0];
 
   const handleSimulate = (productId: string) => {
-    setIsSimulating(true);
     setInteractiveOutput("Connecting to localized NVIDIA H100 GPU cluster...\nInitializing quantized vector embeddings...");
 
     setTimeout(() => {
@@ -56,12 +52,11 @@ export default function ProductsPage() {
           `[OUTPUT]: Strict validated Pydantic JSON schema generated with 100% field compliance.`
         );
       }
-      setIsSimulating(false);
     }, 600);
   };
 
   return (
-    <div className="w-full pt-28 md:pt-36 pb-24 px-6 md:px-12 max-w-[1440px] mx-auto bg-[#050508]">
+    <div className="w-full pt-28 md:pt-36 pb-24 px-6 md:px-12 max-w-[1440px] mx-auto bg-[var(--bg-page)] text-[var(--text-primary)]">
       {/* Header */}
       <SectionHeader
         number="04"
@@ -85,42 +80,42 @@ export default function ProductsPage() {
               }}
               className={`p-6 text-left border transition-all duration-200 font-mono cursor-pointer ${
                 isSelected
-                  ? "bg-[#141424] border-[#8B5CF6] shadow-[0_0_24px_rgba(139,92,246,0.25)]"
-                  : "bg-[#0b0b12] border-white/10 hover:border-white/20"
+                  ? "bg-[var(--bg-raised-2)] border-[var(--accent)]"
+                  : "bg-[var(--bg-raised-1)] border-[var(--rule-subtle)] hover:border-[var(--rule-strong)]"
               }`}
             >
               <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-bold text-white uppercase">{prod.name}</span>
+                <span className="text-xs font-bold text-[var(--text-primary)] uppercase">{prod.name}</span>
                 <span
-                  className="text-[9px] px-1.5 py-0.5 border"
+                  className="text-[9px] px-1.5 py-0.5 border uppercase font-medium"
                   style={{
-                    borderColor: prod.status === "AVAILABLE" ? "#10B981" : "#8B5CF6",
-                    color: prod.status === "AVAILABLE" ? "#10B981" : "#8B5CF6",
+                    borderColor: prod.statusColor,
+                    color: prod.statusColor,
                   }}
                 >
                   {prod.status.replace("_", " ")}
                 </span>
               </div>
-              <div className="text-xs text-[#9494A8] font-sans truncate">{prod.subtitle}</div>
+              <div className="text-xs text-[var(--text-secondary)] font-sans truncate">{prod.subtitle}</div>
             </button>
           );
         })}
       </div>
 
       {/* Selected Product In-Depth Architectural Dossier */}
-      <div className="bg-[#0e0e18] border border-white/10 p-8 md:p-12 my-8 font-sans">
+      <div className="bg-[var(--bg-raised-1)] border border-[var(--rule-subtle)] p-8 md:p-12 my-8 font-sans">
         {/* Top Product Meta */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between pb-8 border-b border-white/10 gap-6">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between pb-8 border-b border-[var(--rule-subtle)] gap-6">
           <div>
-            <div className="flex items-center gap-3 font-mono text-xs text-[#9494A8] mb-2">
-              <span className="text-[#8B5CF6] font-bold">{selectedProduct.category}</span>
+            <div className="flex items-center gap-3 font-mono text-xs text-[var(--text-secondary)] mb-2">
+              <span className="text-[var(--accent)] font-semibold">{selectedProduct.category}</span>
               <span>/</span>
               <span>AVAILABILITY: {selectedProduct.availability}</span>
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight text-white mb-2">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tight text-[var(--text-primary)] mb-2">
               {selectedProduct.name}
             </h2>
-            <p className="font-mono text-xs sm:text-sm text-[#06B6D4]">
+            <p className="font-mono text-xs sm:text-sm text-[var(--accent)]">
               {selectedProduct.tagline}
             </p>
           </div>
@@ -131,9 +126,9 @@ export default function ProductsPage() {
               variant="secondary"
               size="md"
               showArrow={false}
-              className="flex items-center gap-2 border-white/20"
+              className="flex items-center gap-2 border-[var(--rule-subtle)]"
             >
-              <Play className="w-3.5 h-3.5 text-[#06B6D4]" />
+              <Play className="w-3.5 h-3.5 text-[var(--accent)]" />
               <span>RUN LIVE SIMULATOR</span>
             </MagneticButton>
 
@@ -141,7 +136,6 @@ export default function ProductsPage() {
               href="/contact"
               variant="primary"
               size="md"
-              className="bg-[#8B5CF6] hover:bg-[#7C3AED] border-[#8B5CF6] shadow-[0_0_20px_rgba(139,92,246,0.3)]"
             >
               REQUEST ACCESS / INQUIRE
             </MagneticButton>
@@ -150,14 +144,14 @@ export default function ProductsPage() {
 
         {/* Live Simulator Console Output */}
         {interactiveOutput && (
-          <div className="my-8 p-6 bg-[#06060a] border border-[#8B5CF6]/50 font-mono text-xs text-[#F1F1F5] relative">
-            <div className="flex items-center justify-between pb-3 mb-3 border-b border-white/10 text-[10px] text-[#9494A8]">
-              <span className="text-[#06B6D4] font-bold">
+          <div className="my-8 p-6 bg-[var(--bg-page)] border border-[var(--rule-strong)] font-mono text-xs text-[var(--text-primary)] relative">
+            <div className="flex items-center justify-between pb-3 mb-3 border-b border-[var(--rule-subtle)] text-[10px] text-[var(--text-secondary)]">
+              <span className="text-[var(--accent)] font-bold">
                 SIMULATION OUTPUT // {selectedProduct.name.toUpperCase()}
               </span>
-              <span className="text-[#10B981]">TELEMETRY: VERIFIED 200 OK</span>
+              <span className="text-[var(--status-active)] font-semibold">TELEMETRY: VERIFIED 200 OK</span>
             </div>
-            <pre className="whitespace-pre-wrap leading-relaxed text-[#06B6D4]">
+            <pre className="whitespace-pre-wrap leading-relaxed text-[var(--text-primary)]">
               {interactiveOutput}
             </pre>
           </div>
@@ -166,18 +160,18 @@ export default function ProductsPage() {
         {/* Overview & Problem Statement */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 my-10">
           <div className="lg:col-span-7 space-y-4">
-            <h3 className="font-mono text-xs uppercase tracking-widest text-[#9494A8]">
+            <h3 className="font-mono text-xs uppercase tracking-widest text-[var(--text-muted)] font-semibold">
               SYSTEM OVERVIEW
             </h3>
-            <p className="font-sans text-sm sm:text-base text-[#F1F1F5] leading-relaxed">
+            <p className="font-sans text-sm sm:text-base text-[var(--text-primary)] leading-relaxed">
               {selectedProduct.overview}
             </p>
 
-            <div className="p-4 bg-[#141422] border-l-2 border-[#8B5CF6] mt-6">
-              <span className="font-mono text-xs text-[#8B5CF6] uppercase font-bold block mb-1">
+            <div className="p-4 bg-[var(--bg-raised-2)] border-l-2 border-[var(--accent)] mt-6">
+              <span className="font-mono text-xs text-[var(--accent)] uppercase font-semibold block mb-1">
                 PROBLEM IT SOLVES
               </span>
-              <p className="font-sans text-xs sm:text-sm text-[#9494A8] leading-relaxed">
+              <p className="font-sans text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
                 {selectedProduct.problemStatement}
               </p>
             </div>
@@ -185,21 +179,21 @@ export default function ProductsPage() {
 
           {/* Benchmark Metrics */}
           <div className="lg:col-span-5 grid grid-cols-1 gap-4">
-            <h3 className="font-mono text-xs uppercase tracking-widest text-[#9494A8]">
+            <h3 className="font-mono text-xs uppercase tracking-widest text-[var(--text-muted)] font-semibold">
               BENCHMARK METRICS
             </h3>
             <div className="grid grid-cols-3 gap-3">
               {selectedProduct.metrics.map((m) => (
-                <div key={m.label} className="p-4 bg-[#08080e] border border-white/10 text-center font-mono">
-                  <div className="text-[10px] text-[#9494A8] uppercase">{m.label}</div>
-                  <div className="text-base sm:text-lg font-bold text-white mt-1">{m.value}</div>
+                <div key={m.label} className="p-4 bg-[var(--bg-page)] border border-[var(--rule-subtle)] text-center font-mono">
+                  <div className="text-[10px] text-[var(--text-muted)] uppercase">{m.label}</div>
+                  <div className="text-base sm:text-lg font-bold text-[var(--text-primary)] mt-1 tabular-nums">{m.value}</div>
                 </div>
               ))}
             </div>
 
-            <div className="p-4 bg-[#141422] border border-white/10 font-mono text-xs">
-              <span className="text-[#9494A8] uppercase text-[10px] block mb-2">DEPLOYMENT TARGETS</span>
-              <div className="text-white space-y-1 text-xs">
+            <div className="p-4 bg-[var(--bg-raised-2)] border border-[var(--rule-subtle)] font-mono text-xs">
+              <span className="text-[var(--text-muted)] uppercase text-[10px] block mb-2 font-semibold">DEPLOYMENT TARGETS</span>
+              <div className="text-[var(--text-secondary)] space-y-1 text-xs">
                 <div>&bull; Bare-Metal Linux GPU Clusters (NVIDIA H100 / L40S)</div>
                 <div>&bull; Sovereign Private AWS VPC / Google Cloud Dedicated</div>
                 <div>&bull; Air-Gapped High-Security Enterprise Enclaves</div>
@@ -209,18 +203,18 @@ export default function ProductsPage() {
         </div>
 
         {/* Feature List */}
-        <div className="my-10 pt-10 border-t border-white/10">
-          <h3 className="font-mono text-xs uppercase tracking-widest text-[#9494A8] mb-6">
+        <div className="my-10 pt-10 border-t border-[var(--rule-subtle)]">
+          <h3 className="font-mono text-xs uppercase tracking-widest text-[var(--text-muted)] font-semibold mb-6">
             CORE ARCHITECTURAL FEATURES
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {selectedProduct.features.map((feat) => (
-              <div key={feat.title} className="p-6 bg-[#090910] border border-white/5">
+              <div key={feat.title} className="p-6 bg-[var(--bg-raised-2)] border border-[var(--rule-subtle)]">
                 <div className="flex items-center gap-2 mb-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#8B5CF6]" />
-                  <h4 className="font-mono text-sm font-bold text-white">{feat.title}</h4>
+                  <CheckCircle2 className="w-4 h-4 text-[var(--accent)]" />
+                  <h4 className="font-mono text-sm font-bold text-[var(--text-primary)]">{feat.title}</h4>
                 </div>
-                <p className="font-sans text-xs text-[#9494A8] leading-relaxed">
+                <p className="font-sans text-xs text-[var(--text-secondary)] leading-relaxed">
                   {feat.description}
                 </p>
               </div>
@@ -229,45 +223,45 @@ export default function ProductsPage() {
         </div>
 
         {/* 4-Tier Architecture Specification */}
-        <div className="my-10 pt-10 border-t border-white/10">
-          <h3 className="font-mono text-xs uppercase tracking-widest text-[#9494A8] mb-6">
+        <div className="my-10 pt-10 border-t border-[var(--rule-subtle)]">
+          <h3 className="font-mono text-xs uppercase tracking-widest text-[var(--text-muted)] font-semibold mb-6">
             4-TIER PIPELINE SPECIFICATION
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 font-mono text-xs">
-            <div className="p-4 bg-[#141422] border border-white/10">
-              <span className="text-[10px] text-[#8B5CF6] uppercase block mb-1">01 // INGESTION</span>
-              <p className="text-[#F1F1F5] font-sans text-xs">{selectedProduct.architecture.ingestion}</p>
+            <div className="p-4 bg-[var(--bg-raised-2)] border border-[var(--rule-subtle)]">
+              <span className="text-[10px] text-[var(--accent)] uppercase block mb-1 font-semibold">01 // INGESTION</span>
+              <p className="text-[var(--text-secondary)] font-sans text-xs">{selectedProduct.architecture.ingestion}</p>
             </div>
-            <div className="p-4 bg-[#141422] border border-white/10">
-              <span className="text-[10px] text-[#8B5CF6] uppercase block mb-1">02 // PROCESSING</span>
-              <p className="text-[#F1F1F5] font-sans text-xs">{selectedProduct.architecture.processing}</p>
+            <div className="p-4 bg-[var(--bg-raised-2)] border border-[var(--rule-subtle)]">
+              <span className="text-[10px] text-[var(--accent)] uppercase block mb-1 font-semibold">02 // PROCESSING</span>
+              <p className="text-[var(--text-secondary)] font-sans text-xs">{selectedProduct.architecture.processing}</p>
             </div>
-            <div className="p-4 bg-[#141422] border border-white/10">
-              <span className="text-[10px] text-[#06B6D4] uppercase block mb-1">03 // MODEL LAYER</span>
-              <p className="text-[#F1F1F5] font-sans text-xs">{selectedProduct.architecture.modelLayer}</p>
+            <div className="p-4 bg-[var(--bg-raised-2)] border border-[var(--rule-subtle)]">
+              <span className="text-[10px] text-[var(--accent)] uppercase block mb-1 font-semibold">03 // MODEL LAYER</span>
+              <p className="text-[var(--text-secondary)] font-sans text-xs">{selectedProduct.architecture.modelLayer}</p>
             </div>
-            <div className="p-4 bg-[#141422] border border-white/10">
-              <span className="text-[10px] text-[#06B6D4] uppercase block mb-1">04 // SERVING</span>
-              <p className="text-[#F1F1F5] font-sans text-xs">{selectedProduct.architecture.serving}</p>
+            <div className="p-4 bg-[var(--bg-raised-2)] border border-[var(--rule-subtle)]">
+              <span className="text-[10px] text-[var(--accent)] uppercase block mb-1 font-semibold">04 // SERVING</span>
+              <p className="text-[var(--text-secondary)] font-sans text-xs">{selectedProduct.architecture.serving}</p>
             </div>
           </div>
         </div>
 
         {/* Tech Stack */}
-        <div className="pt-8 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
+        <div className="pt-8 border-t border-[var(--rule-subtle)] flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
           <div className="flex items-center gap-2">
-            <span className="text-[#9494A8]">RUNTIMES:</span>
+            <span className="text-[var(--text-secondary)]">RUNTIMES:</span>
             <div className="flex flex-wrap gap-1.5">
               {selectedProduct.techStack.map((t) => (
-                <span key={t} className="px-2.5 py-1 bg-[#141422] border border-white/10 text-white">
+                <span key={t} className="px-2.5 py-1 bg-[var(--bg-raised-2)] border border-[var(--rule-subtle)] text-[var(--text-secondary)]">
                   {t}
                 </span>
               ))}
             </div>
           </div>
 
-          <div className="text-[#9494A8] text-[11px]">
-            STATUS: <span className="text-white font-bold">{selectedProduct.status}</span>
+          <div className="text-[var(--text-secondary)] text-[11px]">
+            STATUS: <span className="text-[var(--text-primary)] font-bold">{selectedProduct.status}</span>
           </div>
         </div>
       </div>
@@ -281,15 +275,15 @@ export default function ProductsPage() {
       </div>
 
       {/* Bottom CTA */}
-      <div className="p-12 bg-[#0d0d16] border border-white/10 text-center flex flex-col items-center">
-        <h3 className="font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-white mb-4">
+      <div className="p-12 bg-[var(--bg-raised-1)] border border-[var(--rule-subtle)] text-center flex flex-col items-center">
+        <h3 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-[var(--text-primary)] mb-4">
           Interested in deploying a sovereign instance?
         </h3>
-        <p className="font-sans text-sm text-[#9494A8] max-w-lg mb-8 leading-relaxed">
+        <p className="font-sans text-sm text-[var(--text-secondary)] max-w-lg mb-8 leading-relaxed">
           We license and deploy custom configurations of our proprietary platforms directly into your
           organization&apos;s isolated infrastructure.
         </p>
-        <MagneticButton href="/contact" variant="primary" size="lg" className="bg-[#8B5CF6] hover:bg-[#7C3AED] border-[#8B5CF6] shadow-[0_0_24px_rgba(139,92,246,0.35)]">
+        <MagneticButton href="/contact" variant="primary" size="lg">
           DISCUSS ENTERPRISE DEPLOYMENT
         </MagneticButton>
       </div>

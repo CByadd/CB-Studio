@@ -27,7 +27,7 @@ export const PRODUCTS: ProductSystem[] = [
     name: "CB Knowledge",
     subtitle: "Enterprise Knowledge Intelligence",
     status: "ACTIVE_BETA",
-    statusColor: "#E53935",
+    statusColor: "var(--status-beta)",
     category: "AI & Cognitive Systems",
     tagline: "Unify fragmented enterprise knowledge into an audited semantic reasoning engine.",
     overview:
@@ -75,7 +75,7 @@ export const PRODUCTS: ProductSystem[] = [
     name: "CB Automate",
     subtitle: "AI Workflow Orchestration Engine",
     status: "AVAILABLE",
-    statusColor: "#10b981",
+    statusColor: "var(--status-active)",
     category: "Intelligent Automation",
     tagline: "Autonomous multi-agent execution with deterministic state transitions and guardrails.",
     overview:
@@ -123,7 +123,7 @@ export const PRODUCTS: ProductSystem[] = [
     name: "CB ModelOps",
     subtitle: "AI Model Deployment & Observability Platform",
     status: "ACTIVE_BETA",
-    statusColor: "#3b82f6",
+    statusColor: "var(--status-production)",
     category: "Infrastructure & MLOps",
     tagline: "Ship, serve, monitor, and auto-scale open-weight LLMs on bare-metal and private cloud.",
     overview:
@@ -171,7 +171,7 @@ export const PRODUCTS: ProductSystem[] = [
     name: "CB Extract",
     subtitle: "Intelligent Document Processing & Parsing",
     status: "PROTOTYPE",
-    statusColor: "#f59e0b",
+    statusColor: "var(--status-prototype)",
     category: "Cognitive Document Engineering",
     tagline: "Transform dense, complex technical documents into clean structured data schemas.",
     overview:
