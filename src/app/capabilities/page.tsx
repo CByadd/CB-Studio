@@ -5,12 +5,70 @@ import TechDiagram from "@/components/ui/TechDiagram";
 import AICapabilitiesMatrix from "@/components/ui/AICapabilitiesMatrix";
 import AIArchitectureVisualizer from "@/components/ui/AIArchitectureVisualizer";
 import MagneticButton from "@/components/motion/MagneticButton";
+import GaussianReveal from "@/components/motion/GaussianReveal";
 import { CAPABILITIES } from "@/components/data/capabilities";
 
 export const metadata: Metadata = {
   title: "AI Capabilities & Architecture — CB STUDIO",
   description:
     "Explore CB STUDIO's primary AI & LLM engineering capabilities: Custom LLM systems, private RAG pipelines, autonomous multi-agent orchestration, fine-tuning, and sovereign GPU infrastructure.",
+  alternates: {
+    canonical: "/capabilities",
+  },
+  openGraph: {
+    title: "AI Capabilities & Architecture — CB STUDIO",
+    description:
+      "Explore CB STUDIO's primary AI & LLM engineering capabilities: Custom LLM systems, private RAG pipelines, autonomous multi-agent orchestration, fine-tuning, and sovereign GPU infrastructure.",
+    url: "https://cb-studio-one.vercel.app/capabilities",
+    siteName: "CB STUDIO",
+  },
+};
+
+const capabilitiesJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://cb-studio-one.vercel.app/capabilities#webpage",
+      url: "https://cb-studio-one.vercel.app/capabilities",
+      name: "AI Capabilities & Architecture — CB STUDIO",
+      isPartOf: {
+        "@id": "https://cb-studio-one.vercel.app/#website",
+      },
+      about: {
+        "@id": "https://cb-studio-one.vercel.app/#organization",
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://cb-studio-one.vercel.app/capabilities#breadcrumb",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://cb-studio-one.vercel.app",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Capabilities",
+          item: "https://cb-studio-one.vercel.app/capabilities",
+        },
+      ],
+    },
+    {
+      "@type": "Service",
+      "@id": "https://cb-studio-one.vercel.app/capabilities#service",
+      name: "Enterprise AI & LLM Systems Engineering",
+      provider: {
+        "@id": "https://cb-studio-one.vercel.app/#organization",
+      },
+      serviceType: "AI & Software Engineering",
+      description:
+        "Custom LLM application engineering, private RAG architectures, autonomous multi-agent swarms, model fine-tuning, and GPU cluster infrastructure.",
+    },
+  ],
 };
 
 export default function CapabilitiesPage() {
@@ -18,6 +76,10 @@ export default function CapabilitiesPage() {
 
   return (
     <div className="w-full pt-28 md:pt-36 pb-24 px-6 md:px-12 max-w-[1440px] mx-auto bg-[var(--bg-page)] text-[var(--text-primary)]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(capabilitiesJsonLd) }}
+      />
       {/* Header */}
       <SectionHeader
         number="02"
@@ -31,14 +93,14 @@ export default function CapabilitiesPage() {
       {/* ==================================================== */}
       {/* 01. PRIMARY AI & LLM CAPABILITIES MATRIX             */}
       {/* ==================================================== */}
-      <div className="my-12">
+      <GaussianReveal delay={0.1} className="my-12">
         <AICapabilitiesMatrix />
-      </div>
+      </GaussianReveal>
 
       {/* ==================================================== */}
       {/* 02. INTERACTIVE AI ARCHITECTURE PIPELINE             */}
       {/* ==================================================== */}
-      <div className="my-20">
+      <GaussianReveal delay={0.1} className="my-20">
         <div className="mb-8">
           <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent)] block mb-2 font-semibold">
             REFERENCE PIPELINE ARCHITECTURE
@@ -49,7 +111,7 @@ export default function CapabilitiesPage() {
         </div>
 
         <AIArchitectureVisualizer />
-      </div>
+      </GaussianReveal>
 
       {/* ==================================================== */}
       {/* 03. INTERCONNECTED SUPPORTING DISCIPLINES            */}
@@ -76,11 +138,11 @@ export default function CapabilitiesPage() {
                 : "security";
 
             return (
-              <section
-                key={cap.id}
-                id={cap.id}
-                className="scroll-mt-28 p-8 md:p-12 bg-[var(--bg-raised-1)] border border-[var(--rule-subtle)] font-sans"
-              >
+              <GaussianReveal key={cap.id} delay={0.08}>
+                <section
+                  id={cap.id}
+                  className="scroll-mt-28 p-8 md:p-12 bg-[var(--bg-raised-1)] border border-[var(--rule-subtle)] font-sans"
+                >
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between pb-6 border-b border-[var(--rule-subtle)] gap-4 mb-8">
                   <div>
                     <div className="font-mono text-xs text-[var(--accent)] uppercase font-semibold tracking-widest mb-1">
@@ -94,13 +156,28 @@ export default function CapabilitiesPage() {
                     </p>
                   </div>
 
-                  <MagneticButton
-                    href="/contact"
-                    variant="outline"
-                    size="sm"
-                  >
-                    CONSULT ON {cap.title.toUpperCase()}
-                  </MagneticButton>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <MagneticButton
+                      href={`/services/${
+                        cap.id === "software"
+                          ? "software-engineering"
+                          : cap.id === "interactive-3d"
+                          ? "3d-interactive"
+                          : cap.id
+                      }`}
+                      variant="primary"
+                      size="sm"
+                    >
+                      VIEW DISCIPLINE SPECIFICATION
+                    </MagneticButton>
+                    <MagneticButton
+                      href="/contact"
+                      variant="outline"
+                      size="sm"
+                    >
+                      CONSULT
+                    </MagneticButton>
+                  </div>
                 </div>
 
                 <p className="text-sm sm:text-base text-[var(--text-primary)] leading-relaxed mb-8 max-w-3xl">
@@ -160,12 +237,14 @@ export default function CapabilitiesPage() {
                   </div>
                 </div>
               </section>
-            );
-          })}
-        </div>
+            </GaussianReveal>
+          );
+        })}
       </div>
+    </div>
 
-      {/* Footer Callout */}
+    {/* Footer Callout */}
+    <GaussianReveal delay={0.1}>
       <div className="mt-20 p-12 bg-[var(--bg-raised-1)] border border-[var(--rule-subtle)] text-center flex flex-col items-center">
         <h3 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-[var(--text-primary)] mb-4">
           Need an architectural review of your AI roadmap?
@@ -178,6 +257,7 @@ export default function CapabilitiesPage() {
           SCHEDULE AN ARCHITECTURAL CONSULTATION
         </MagneticButton>
       </div>
-    </div>
-  );
+    </GaussianReveal>
+  </div>
+);
 }

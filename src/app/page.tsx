@@ -1,6 +1,5 @@
-"use client";
-
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -12,7 +11,7 @@ import {
   Cloud,
   Terminal,
 } from "lucide-react";
-import HeroNeuralField from "@/components/motion/HeroNeuralField";
+import HeroNeuralWrapper from "@/components/motion/HeroNeuralWrapper";
 import GaussianReveal from "@/components/motion/GaussianReveal";
 import MagneticButton from "@/components/motion/MagneticButton";
 import SectionHeader from "@/components/ui/SectionHeader";
@@ -21,11 +20,55 @@ import AIArchitectureVisualizer from "@/components/ui/AIArchitectureVisualizer";
 import { PRODUCTS } from "@/components/data/products";
 import { PROJECTS } from "@/components/data/projects";
 
+export const metadata: Metadata = {
+  title: "CB STUDIO — Advanced AI & LLM Engineering Studio",
+  description:
+    "We engineer private LLM infrastructure, deterministic RAG architectures, autonomous multi-agent swarms, and sovereign AI systems for enterprises building mission-critical technology.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "CB STUDIO — Advanced AI & LLM Engineering Studio",
+    description:
+      "We engineer private LLM infrastructure, deterministic RAG architectures, autonomous multi-agent swarms, and sovereign AI systems for enterprises building mission-critical technology.",
+    url: "https://cb-studio-one.vercel.app",
+    siteName: "CB STUDIO",
+    images: [
+      {
+        url: "/images/cb-studio-logo.png",
+        width: 1024,
+        height: 233,
+        alt: "CB STUDIO",
+      },
+    ],
+  },
+};
+
+const homeJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://cb-studio-one.vercel.app/#webpage",
+  url: "https://cb-studio-one.vercel.app",
+  name: "CB STUDIO — Advanced AI & LLM Engineering Studio",
+  description:
+    "We engineer private LLM infrastructure, deterministic RAG architectures, autonomous multi-agent swarms, and sovereign AI systems for enterprises building mission-critical technology.",
+  isPartOf: {
+    "@id": "https://cb-studio-one.vercel.app/#website",
+  },
+  about: {
+    "@id": "https://cb-studio-one.vercel.app/#organization",
+  },
+};
+
 export default function HomePage() {
   const featuredProjects = PROJECTS.filter((p) => p.featured);
 
   return (
     <div className="w-full flex flex-col relative overflow-hidden bg-[var(--bg-page)] text-[var(--text-primary)]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
+      />
       {/* ==================================================== */}
       {/* 00. HERO EXPERIENCE: THE NEXT INTELLIGENCE           */}
       {/* ==================================================== */}
@@ -38,74 +81,86 @@ export default function HomePage() {
           {/* Left Column: Expressive AI Engineering Typography */}
           <div className="lg:col-span-6 flex flex-col justify-center z-10">
             {/* Eyebrow */}
-            <div className="inline-flex items-center gap-2.5 px-3 py-1 bg-[var(--bg-raised-1)] border border-[var(--rule-subtle)] font-mono text-[11px] uppercase tracking-widest text-[var(--text-secondary)] mb-6 self-start">
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-pulse" />
-              <span>AI &amp; LLM ENGINEERING STUDIO // PRIVATE INFRASTRUCTURE</span>
-            </div>
+            <GaussianReveal delay={0.05} yOffset={10}>
+              <div className="inline-flex items-center gap-2.5 px-3 py-1 bg-[var(--bg-raised-1)] border border-[var(--rule-subtle)] font-mono text-[11px] uppercase tracking-widest text-[var(--text-secondary)] mb-6 self-start">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-pulse" />
+                <span>AI &amp; LLM ENGINEERING STUDIO // PRIVATE INFRASTRUCTURE</span>
+              </div>
+            </GaussianReveal>
 
             {/* Oversized Main Heading (Layered Tones: No Blinding Glare) */}
-            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-[4.6rem] font-bold uppercase tracking-tight leading-[0.94] mb-8">
-              <span className="text-[var(--text-primary)] block">ENGINEERING</span>
-              <span className="text-[var(--text-secondary)] block">THE NEXT</span>
-              <span className="text-[var(--accent)] relative inline-block">
-                INTELLIGENCE.
-                <span className="absolute -bottom-2 left-0 w-24 h-[2px] bg-[var(--accent)] opacity-60" />
-              </span>
-            </h1>
+            <GaussianReveal delay={0.12} yOffset={16}>
+              <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-[4.6rem] font-bold uppercase tracking-tight leading-[0.94] mb-8">
+                <span className="text-[var(--text-primary)] block">ENGINEERING</span>
+                <span className="text-[var(--text-secondary)] block">THE NEXT</span>
+                <span className="text-[var(--accent)] relative inline-block">
+                  INTELLIGENCE.
+                  <span className="absolute -bottom-2 left-0 w-24 h-[2px] bg-[var(--accent)] opacity-60" />
+                </span>
+              </h1>
+            </GaussianReveal>
 
             {/* Supporting Copy */}
-            <p className="font-sans text-base sm:text-lg text-[var(--text-secondary)] max-w-xl leading-relaxed mb-10">
-              We engineer private LLM infrastructure, deterministic RAG architectures,
-              autonomous multi-agent swarms, and sovereign AI systems for enterprises
-              building mission-critical technology.
-            </p>
+            <GaussianReveal delay={0.18} yOffset={16}>
+              <p className="font-sans text-base sm:text-lg text-[var(--text-secondary)] max-w-xl leading-relaxed mb-10">
+                We engineer private LLM infrastructure, deterministic RAG architectures,
+                autonomous multi-agent swarms, and sovereign AI systems for enterprises
+                building mission-critical technology.
+              </p>
+            </GaussianReveal>
 
             {/* Action Buttons */}
-            <div className="flex flex-wrap items-center gap-4">
-              <MagneticButton href="/capabilities" variant="primary" size="lg">
-                EXPLORE CAPABILITIES
-              </MagneticButton>
-              <MagneticButton href="/contact" variant="secondary" size="lg" showArrow={false}>
-                START A PROJECT
-              </MagneticButton>
-            </div>
+            <GaussianReveal delay={0.24} yOffset={16}>
+              <div className="flex flex-wrap items-center gap-4">
+                <MagneticButton href="/capabilities" variant="primary" size="lg">
+                  EXPLORE CAPABILITIES
+                </MagneticButton>
+                <MagneticButton href="/contact" variant="secondary" size="lg" showArrow={false}>
+                  START A PROJECT
+                </MagneticButton>
+              </div>
+            </GaussianReveal>
           </div>
 
           {/* Right Column: Seamless 3D WebGL Neural Network (16:9 Balanced Tensor Mesh) */}
           <div className="lg:col-span-6 h-[420px] sm:h-[460px] lg:h-[500px] relative z-10 flex items-center justify-center">
-            <HeroNeuralField />
+            <GaussianReveal delay={0.2} blurFrom={16} yOffset={12} className="w-full h-full">
+              <HeroNeuralWrapper />
+            </GaussianReveal>
           </div>
         </div>
 
         {/* Hero Bottom Telemetry & Metrics Ticker */}
-        <div className="pt-10 mt-8 border-t border-[var(--rule-subtle)] flex flex-col md:flex-row items-start md:items-center justify-between gap-6 z-10 font-mono text-xs text-[var(--text-secondary)]">
-          <div className="flex flex-wrap items-center gap-6 sm:gap-10">
-            <div className="flex items-center gap-2">
-              <span className="text-[var(--accent)] font-semibold">P95 LATENCY</span>
-              <span className="text-[var(--text-primary)] font-mono tabular-nums">&lt;140MS</span>
+        <GaussianReveal delay={0.3} yOffset={12}>
+          <div className="pt-10 mt-8 border-t border-[var(--rule-subtle)] flex flex-col md:flex-row items-start md:items-center justify-between gap-6 z-10 font-mono text-xs text-[var(--text-secondary)]">
+            <div className="flex flex-wrap items-center gap-6 sm:gap-10">
+              <div className="flex items-center gap-2">
+                <span className="text-[var(--accent)] font-semibold">P95 LATENCY</span>
+                <span className="text-[var(--text-primary)] font-mono tabular-nums">&lt;140MS</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-[var(--accent)] font-semibold">STATE RECOVERY</span>
+                <span className="text-[var(--text-primary)] font-mono tabular-nums">100% ZERO-LOSS</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-[var(--accent)] font-semibold">GPU EFFICIENCY</span>
+                <span className="text-[var(--text-primary)] font-mono tabular-nums">4.2X THROUGHPUT</span>
+              </div>
+              <div className="hidden lg:flex items-center gap-2">
+                <span className="text-[var(--status-active)] font-semibold">DATA BOUNDARY</span>
+                <span className="text-[var(--text-primary)] font-mono">AIR-GAPPED</span>
+              </div>
             </div>
-            <div className="flex items-center gap-2">
-              <span className="text-[var(--accent)] font-semibold">STATE RECOVERY</span>
-              <span className="text-[var(--text-primary)] font-mono tabular-nums">100% ZERO-LOSS</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-[var(--accent)] font-semibold">GPU EFFICIENCY</span>
-              <span className="text-[var(--text-primary)] font-mono tabular-nums">4.2X THROUGHPUT</span>
-            </div>
-            <div className="hidden lg:flex items-center gap-2">
-              <span className="text-[var(--status-active)] font-semibold">DATA BOUNDARY</span>
-              <span className="text-[var(--text-primary)] font-mono">AIR-GAPPED</span>
-            </div>
-          </div>
 
-          <a
-            href="#ai-capabilities"
-            className="group flex items-center gap-2 uppercase tracking-widest text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
-          >
-            <span>EXPLORE AI DISCIPLINES</span>
-            <ArrowDown className="w-3.5 h-3.5 text-[var(--accent)] transition-transform duration-200 group-hover:translate-y-1" />
-          </a>
-        </div>
+            <a
+              href="#ai-capabilities"
+              className="group flex items-center gap-2 uppercase tracking-widest text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+            >
+              <span>EXPLORE AI DISCIPLINES</span>
+              <ArrowDown className="w-3.5 h-3.5 text-[var(--accent)] transition-transform duration-200 group-hover:translate-y-1" />
+            </a>
+          </div>
+        </GaussianReveal>
       </section>
 
       {/* ==================================================== */}
@@ -122,7 +177,9 @@ export default function HomePage() {
         />
 
         {/* 8-Pillar Interactive Capabilities Matrix */}
-        <AICapabilitiesMatrix />
+        <GaussianReveal delay={0.15}>
+          <AICapabilitiesMatrix />
+        </GaussianReveal>
       </section>
 
       {/* ==================================================== */}
@@ -139,7 +196,9 @@ export default function HomePage() {
         />
 
         {/* Live Interactive Architecture Visualizer */}
-        <AIArchitectureVisualizer />
+        <GaussianReveal delay={0.15}>
+          <AIArchitectureVisualizer />
+        </GaussianReveal>
       </section>
 
       {/* ==================================================== */}

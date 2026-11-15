@@ -8,19 +8,20 @@ import { NAV_ITEMS } from "@/components/data/navigation";
 
 export default function Footer() {
   const capabilities = [
-    { name: "AI & LLM Engineering", href: "/capabilities#ai-llm" },
-    { name: "Private AI Infrastructure", href: "/capabilities#ai-llm" },
-    { name: "Enterprise RAG Systems", href: "/capabilities#ai-llm" },
-    { name: "Cloud & GPU DevOps", href: "/capabilities#cloud-devops" },
-    { name: "Cybersecurity & Enclaves", href: "/capabilities#cybersecurity" },
-    { name: "High-Concurrency Software", href: "/capabilities#software" },
+    { name: "AI & LLM Engineering", href: "/services/ai-llm-engineering" },
+    { name: "Enterprise RAG Systems", href: "/services/rag-development" },
+    { name: "Autonomous Agent Swarms", href: "/services/ai-agents" },
+    { name: "Cloud & GPU DevOps", href: "/services/cloud-devops" },
+    { name: "Cybersecurity & Enclaves", href: "/services/cybersecurity" },
+    { name: "High-Concurrency Software", href: "/services/software-engineering" },
+    { name: "3D & Spatial Telemetry", href: "/services/3d-interactive" },
   ];
 
   const products = [
-    { name: "CB Knowledge", href: "/products#cb-knowledge", status: "BETA" },
-    { name: "CB Automate", href: "/products#cb-automate", status: "PROD" },
-    { name: "CB ModelOps", href: "/products#cb-modelops", status: "ACTIVE" },
-    { name: "CB Extract", href: "/products#cb-extract", status: "PROTOTYPE" },
+    { name: "CB Knowledge", href: "/products/cb-knowledge", status: "BETA" },
+    { name: "CB Automate", href: "/products/cb-automate", status: "PROD" },
+    { name: "CB ModelOps", href: "/products/cb-modelops", status: "ACTIVE" },
+    { name: "CB Extract", href: "/products/cb-extract", status: "PROTOTYPE" },
   ];
 
   return (

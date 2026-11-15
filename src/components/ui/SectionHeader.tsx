@@ -1,4 +1,7 @@
+"use client";
+
 import React from "react";
+import GaussianReveal from "@/components/motion/GaussianReveal";
 
 interface SectionHeaderProps {
   number?: string;
@@ -8,6 +11,7 @@ interface SectionHeaderProps {
   description?: string;
   align?: "left" | "center" | "split";
   className?: string;
+  delay?: number;
 }
 
 export default function SectionHeader({
@@ -18,9 +22,10 @@ export default function SectionHeader({
   description,
   align = "split",
   className = "",
+  delay = 0.05,
 }: SectionHeaderProps) {
   return (
-    <div className={`mb-12 md:mb-16 ${className}`}>
+    <GaussianReveal delay={delay} className={`mb-12 md:mb-16 ${className}`}>
       {/* Consistent Index + Rule Lockup */}
       <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.1em] text-[var(--text-secondary)] mb-4">
         {number && <span className="text-[var(--accent)] font-bold">{number}</span>}
@@ -59,6 +64,6 @@ export default function SectionHeader({
           )}
         </div>
       )}
-    </div>
+    </GaussianReveal>
   );
 }

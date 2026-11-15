@@ -1,0 +1,98 @@
+# CB STUDIO — Complete Technical Knowledge & Architectural Specification
+
+> Canonical Host: https://cb-studio-one.vercel.app/
+> Primary Focus: Enterprise AI Infrastructure, Deterministic LLM Engineering, Hybrid RAG, Multi-Agent Swarms, and Sovereign Private Cloud Deployments.
+> Contact: contact@cbstudio.engineering
+
+---
+
+## 1. Operating Model & Ethos
+
+CB STUDIO is an independent, founder-led AI and technology engineering studio.
+- Founder-Led Architecture: No account managers, sales intermediaries, or junior handoffs. Clients collaborate directly with principal architects and senior systems engineers who write, deploy, and maintain production code.
+- Deterministic Intelligence: Foundation models are treated not as black-box toys, but as bounded computational units with strict schema constraints (Pydantic, Outlines, grammar-guided decoding) and cryptographic citation validation.
+- Zero Compromise on Security: Defense-in-depth from Linux kernel tuning (sysctl) and eBPF syscall monitors to token-level RBAC and air-gapped model enclaves.
+- Engineering Permanence: Infrastructure built to survive real-world operational pressure, burst traffic, and long-term organizational scale without compounding tech debt.
+
+---
+
+## 2. Core Disciplines & Technical Specifications
+
+### 2.1 AI & LLM Application Engineering (/services/ai-llm-engineering)
+- Grammar-Guided Decoding: Enforces 100% syntactically valid JSON matching predefined OpenAPI/Pydantic schemas at the logits processing level.
+- Prompt Engineering & Context Compaction: Dynamic compression reducing context window token overhead by up to 40% while preserving semantic needle-in-a-haystack recall.
+- State Machines: Multi-turn conversation trees with automated context compaction, session persistence, and zero state drift.
+- Primary Tech Stack: Python, FastAPI, Outlines, Pydantic, LangGraph, vLLM, Docker.
+
+### 2.2 Retrieval-Augmented Generation (/services/rag-development)
+- Hierarchical Hybrid Search: Fuses dense semantic vector embeddings (bge-large-en, 1024-dim) with sparse BM25 lexical token matching via Reciprocal Rank Fusion (RRF, k=60).
+- Atomic Chunking: Preserves multi-tier tabular headers, numerical balance sheets, and code boundaries as atomic units with parent-child hierarchy trees.
+- Cryptographic Citation Hashing: Every generated token links to exact byte and line offsets in source documents verified with SHA-256 hashes.
+- Primary Tech Stack: Qdrant, Milvus, pgvector, FlashAttention-3, vLLM, Python, PyTorch.
+
+### 2.3 Autonomous Agents & Multi-Agent Swarms (/services/ai-agents)
+- Durable Execution: Workflows backed by append-only event ledgers in Temporal and Redis. If an agent worker crashes mid-task, state resumes exactly at the last checkpoint with 100% zero-loss.
+- Sandboxed Execution: Ephemeral microVM sandboxes with restricted network egress, CPU quotas, and memory cgroups for executing untrusted agent code or SQL.
+- Algorithmic Consensus: High-risk operations require secondary validator agents or human-in-the-loop approvals before executing destructive side effects.
+- Primary Tech Stack: Go, TypeScript, Temporal, Redis, Docker, PostgreSQL.
+
+### 2.4 Cloud & GPU DevOps (/services/cloud-devops)
+- Cluster Orchestration: Bare-metal Kubernetes with automated GitOps pipelines, fractional GPU pooling, and distributed Prometheus metrics scrapers.
+- High-Throughput Model Serving: vLLM and NVIDIA TensorRT-LLM runtimes supporting PagedAttention, continuous batching, and speculative decoding.
+- Auto-Scaling: Dynamic scale-to-zero when workloads are idle, reducing GPU operational costs by up to 60%.
+- Primary Tech Stack: Kubernetes, CUDA, vLLM, TensorRT-LLM, Prometheus, Grafana, Linux.
+
+### 2.5 Cybersecurity & Kernel Hardening (/services/cybersecurity)
+- Linux Kernel Tuning: Host-level sysctl configuration disabling unprivileged user namespaces and enforcing reverse path filtering.
+- eBPF Runtime Threat Interception: Non-invasive kernel kprobe and LSM hook monitoring using Falco and Tetragon to intercept unauthorized syscalls in real time.
+- Sovereign Boundaries: Air-gapped model weight encryption at rest and in memory with WireGuard peer-to-peer tunnels.
+- Primary Tech Stack: Linux Kernel, eBPF, Cilium, WireGuard, AppArmor, Cryptography.
+
+### 2.6 High-Concurrency Software Engineering (/services/software-engineering)
+- Microservice Architectures: Low-latency backends written in Go and Rust delivering sub-50ms ingestion latencies and high sustained concurrency.
+- Event Streaming: Distributed Kafka and RabbitMQ message brokers with idempotency guarantees.
+- Primary Tech Stack: Go, Rust, Python, Kafka, Redis, PostgreSQL, gRPC.
+
+### 2.7 Interactive 3D & Spatial Computing (/services/3d-interactive)
+- Real-Time Simulations: WebGL and Three.js hardware-accelerated spatial telemetry, network visualizations, and digital twins running at locked 60 FPS.
+- Primary Tech Stack: Three.js, WebGL, WebGPU, GLSL Shaders, React Three Fiber.
+
+---
+
+## 3. Proprietary Software Systems
+
+1. CB Knowledge (/products/cb-knowledge):
+   - Status: Active Beta for Selected Enterprise Partners.
+   - Purpose: Multi-modal enterprise semantic search engine with exact citation verification over millions of internal documents.
+   - Metrics: 99.4% retrieval recall, <180ms P95 query latency, 0.00% external data egress.
+
+2. CB Automate (/products/cb-automate):
+   - Status: Available / Production Ready.
+   - Purpose: Durable workflow orchestration engine for autonomous agent swarms with zero-loss state persistence and consensus gates.
+   - Metrics: 99.98% execution reliability, 100% zero-loss state recovery, 10,000+ concurrent task capacity.
+
+3. CB ModelOps (/products/cb-modelops):
+   - Status: Active Beta with Enterprise Partners.
+   - Purpose: Enterprise deployment control plane for serving open-weight models on bare-metal and private cloud GPUs.
+   - Metrics: 4.2x token throughput boost, -58% GPU idle spend, <1.4s cold start latency.
+
+4. CB Extract (/products/cb-extract):
+   - Status: Prototype / R&D Demo Available.
+   - Purpose: Cognitive parsing pipeline converting complex PDFs, schematics, and scanned tables into validated Pydantic JSON schemas.
+   - Metrics: 98.7% table structure accuracy, 0.8s/page processing speed, 100.0% schema conformance.
+
+---
+
+## 4. Frequently Asked Questions (FAQ)
+
+Q: What makes CB STUDIO different from standard AI agencies?
+A: We are an engineering studio, not a marketing agency. We build private infrastructure, custom LLM fine-tuning, deterministic RAG pipelines, and Linux kernel-hardened GPU clusters. Clients deal directly with founding engineers, not account managers.
+
+Q: Can your AI systems run in air-gapped or on-premise environments?
+A: Yes. All our core architectures and proprietary products (CB Knowledge, CB Automate, CB ModelOps) are engineered to run 100% on bare-metal Linux servers or private enterprise VPCs with zero external data egress.
+
+Q: How do you prevent hallucinations in enterprise applications?
+A: We eliminate hallucinations through a three-layer defense: (1) grammar-guided decoding that constrains model output to valid schemas, (2) hybrid retrieval with reciprocal rank fusion and cross-encoder reranking, and (3) cryptographic citation verification linking every answer back to specific document offsets.
+
+Q: How do we engage CB STUDIO?
+A: We partner with organizations on direct engineering engagements, from comprehensive architectural audits to full production deployment. Inquiries can be submitted via https://cb-studio-one.vercel.app/contact or directly via contact@cbstudio.engineering.

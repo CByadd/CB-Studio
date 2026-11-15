@@ -5,11 +5,23 @@ import Link from "next/link";
 import { ArrowUpRight, CheckCircle2, Terminal } from "lucide-react";
 import { AI_CAPABILITIES_DATA } from "@/components/data/capabilities-ai";
 
+const CAPABILITY_SERVICE_MAP: Record<string, string> = {
+  "custom-llm": "ai-llm-engineering",
+  "enterprise-rag": "rag-development",
+  "agent-orchestration": "ai-agents",
+  "cloud-infrastructure": "cloud-devops",
+  "security-hardening": "cybersecurity",
+  "system-architecture": "software-engineering",
+  "spatial-3d": "3d-interactive",
+};
+
 export default function AICapabilitiesMatrix() {
   const [selectedId, setSelectedId] = useState<string>("custom-llm");
 
   const activeCapability =
     AI_CAPABILITIES_DATA.find((c) => c.id === selectedId) || AI_CAPABILITIES_DATA[0];
+
+  const serviceSlug = CAPABILITY_SERVICE_MAP[activeCapability.id] || "ai-llm-engineering";
 
   return (
     <div className="w-full my-8">
@@ -67,10 +79,17 @@ export default function AICapabilitiesMatrix() {
             </p>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href={`/services/${serviceSlug}`}
+              className="px-5 py-3 border border-[var(--rule-subtle)] bg-[var(--bg-raised-2)] text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] font-mono text-xs uppercase tracking-wider font-semibold transition-all flex items-center gap-2 min-h-[44px]"
+            >
+              <span>SPECIFICATION</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
             <Link
               href="/contact"
-              className="px-6 py-3 bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] font-mono text-xs uppercase tracking-wider font-semibold transition-opacity duration-150 hover:opacity-90 flex items-center gap-2 min-h-[44px]"
+              className="px-5 py-3 bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] font-mono text-xs uppercase tracking-wider font-semibold transition-opacity duration-150 hover:opacity-90 flex items-center gap-2 min-h-[44px]"
             >
               <span>INQUIRE ON {activeCapability.number}</span>
               <ArrowUpRight className="w-3.5 h-3.5" />

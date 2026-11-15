@@ -5,9 +5,55 @@ import GaussianReveal from "@/components/motion/GaussianReveal";
 import MagneticButton from "@/components/motion/MagneticButton";
 
 export const metadata: Metadata = {
-  title: "About — CB STUDIO",
+  title: "About CB STUDIO — Founder-Led AI Engineering Practice",
   description:
     "CB STUDIO is an independent, founder-led AI and technology engineering studio focused on developing intelligent systems, private LLM infrastructure, sovereign RAG architectures, and secure digital environments.",
+  alternates: {
+    canonical: "/about",
+  },
+  openGraph: {
+    title: "About CB STUDIO — Founder-Led AI Engineering Practice",
+    description:
+      "CB STUDIO is an independent, founder-led AI and technology engineering studio focused on developing intelligent systems, private LLM infrastructure, sovereign RAG architectures, and secure digital environments.",
+    url: "https://cb-studio-one.vercel.app/about",
+    siteName: "CB STUDIO",
+  },
+};
+
+const aboutJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "@id": "https://cb-studio-one.vercel.app/about#webpage",
+      url: "https://cb-studio-one.vercel.app/about",
+      name: "About CB STUDIO — Founder-Led AI Engineering Practice",
+      isPartOf: {
+        "@id": "https://cb-studio-one.vercel.app/#website",
+      },
+      about: {
+        "@id": "https://cb-studio-one.vercel.app/#organization",
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://cb-studio-one.vercel.app/about#breadcrumb",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://cb-studio-one.vercel.app",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "About",
+          item: "https://cb-studio-one.vercel.app/about",
+        },
+      ],
+    },
+  ],
 };
 
 export default function AboutPage() {
@@ -67,6 +113,10 @@ export default function AboutPage() {
 
   return (
     <div className="w-full pt-28 md:pt-36 pb-24 px-6 md:px-12 max-w-[1440px] mx-auto bg-[var(--bg-page)] text-[var(--text-primary)]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }}
+      />
       {/* Page Header */}
       <SectionHeader
         number="01"
