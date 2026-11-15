@@ -12,7 +12,7 @@ export default function CustomCursor() {
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
 
-  // Smooth springs for outer ring
+  // Smooth springs for outer precision ring
   const springX = useSpring(mouseX, { stiffness: 450, damping: 32 });
   const springY = useSpring(mouseY, { stiffness: 450, damping: 32 });
 
@@ -38,7 +38,7 @@ export default function CustomCursor() {
       setIsVisible(true);
     };
 
-    // Detect clickable element hovers
+    // Detect interactive element hovers
     const handleElementHover = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
       if (!target) return;
@@ -69,7 +69,7 @@ export default function CustomCursor() {
     <>
       {/* Center pinpoint dot */}
       <motion.div
-        className="fixed top-0 left-0 w-2 h-2 rounded-full bg-[#E53935] pointer-events-none z-[9999] mix-blend-screen"
+        className="fixed top-0 left-0 w-2 h-2 rounded-full bg-[#06B6D4] pointer-events-none z-[9999] mix-blend-screen shadow-[0_0_8px_#06B6D4]"
         style={{
           x: mouseX,
           y: mouseY,
@@ -91,14 +91,14 @@ export default function CustomCursor() {
           width: isHoveringLink ? 48 : isHoveringCard ? 64 : 26,
           height: isHoveringLink ? 48 : isHoveringCard ? 64 : 26,
           borderColor: isHoveringLink
-            ? "rgba(229, 57, 53, 0.7)"
+            ? "rgba(139, 92, 246, 0.8)"
             : isHoveringCard
-            ? "rgba(255, 255, 255, 0.4)"
+            ? "rgba(6, 182, 212, 0.5)"
             : "rgba(255, 255, 255, 0.2)",
           backgroundColor: isHoveringLink
-            ? "rgba(229, 57, 53, 0.08)"
+            ? "rgba(139, 92, 246, 0.10)"
             : isHoveringCard
-            ? "rgba(255, 255, 255, 0.03)"
+            ? "rgba(6, 182, 212, 0.05)"
             : "transparent",
         }}
         transition={{ type: "spring", stiffness: 350, damping: 25 }}

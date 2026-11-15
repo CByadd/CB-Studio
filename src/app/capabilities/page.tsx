@@ -1,193 +1,184 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, CheckCircle2, AlertTriangle, Shield, Cpu, Cloud, Terminal, Sparkles } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, AlertTriangle, Shield, Cpu, Cloud, Terminal, Sparkles, Database, Brain } from "lucide-react";
 import SectionHeader from "@/components/ui/SectionHeader";
 import TechDiagram from "@/components/ui/TechDiagram";
+import AICapabilitiesMatrix from "@/components/ui/AICapabilitiesMatrix";
+import AIArchitectureVisualizer from "@/components/ui/AIArchitectureVisualizer";
 import GaussianReveal from "@/components/motion/GaussianReveal";
 import MagneticButton from "@/components/motion/MagneticButton";
 import { CAPABILITIES } from "@/components/data/capabilities";
 
 export const metadata: Metadata = {
-  title: "Capabilities — CB STUDIO",
+  title: "AI Capabilities & Architecture — CB STUDIO",
   description:
-    "Explore CB STUDIO's five core engineering disciplines: AI & LLM Engineering, Cloud & DevOps, Cybersecurity Hardening, Software Architecture, and Interactive 3D.",
+    "Explore CB STUDIO's primary AI & LLM engineering capabilities: Custom LLM systems, private RAG pipelines, autonomous multi-agent orchestration, fine-tuning, and sovereign GPU infrastructure.",
 };
 
 export default function CapabilitiesPage() {
-  const getDiagramType = (id: string): "rag" | "security" | "stream" | "spatial" => {
-    switch (id) {
-      case "ai-llm":
-        return "rag";
-      case "cybersecurity":
-        return "security";
-      case "software":
-        return "stream";
-      case "interactive-3d":
-        return "spatial";
-      default:
-        return "security";
-    }
-  };
+  const supportingDisciplines = CAPABILITIES.filter((c) => c.id !== "ai-llm");
 
   return (
-    <div className="w-full pt-28 md:pt-36 pb-24 px-6 md:px-12 max-w-[1440px] mx-auto">
+    <div className="w-full pt-28 md:pt-36 pb-24 px-6 md:px-12 max-w-[1440px] mx-auto bg-[#050508]">
       {/* Header */}
       <SectionHeader
         number="02"
-        tag="WHAT WE ENGINEER"
-        title="Five distinct disciplines."
-        highlight="One engineering standard."
-        description="Comprehensive technical capabilities designed to solve complex business problems, mitigate systemic infrastructure risks, and unlock operational leverage."
+        tag="PRIMARY AI CAPABILITIES"
+        title="Engineering intelligent systems."
+        highlight="Deterministic execution."
+        description="CB STUDIO specializes in private LLM infrastructure, enterprise RAG architectures, autonomous agent swarms, and high-performance model serving for organizations requiring absolute data sovereignty and mathematical reliability."
         align="split"
       />
 
-      {/* Navigation Quick Jump Tabs */}
-      <div className="flex flex-wrap gap-2 py-6 my-8 border-y border-white/10 font-mono text-xs">
-        {CAPABILITIES.map((cap) => (
-          <a
-            key={cap.id}
-            href={`#${cap.id}`}
-            className="px-4 py-2 bg-[#111111] hover:bg-[#1a1a1a] border border-white/10 hover:border-[#E53935] text-[#929292] hover:text-white transition-all uppercase tracking-wider"
-          >
-            <span className="text-[#E53935] mr-1.5">{cap.number}</span>
-            {cap.title}
-          </a>
-        ))}
+      {/* ==================================================== */}
+      {/* 01. PRIMARY AI & LLM CAPABILITIES MATRIX             */}
+      {/* ==================================================== */}
+      <div className="my-12">
+        <AICapabilitiesMatrix />
       </div>
 
-      {/* Dedicated Capability Sections */}
-      <div className="space-y-32 my-16">
-        {CAPABILITIES.map((cap, idx) => {
-          const diagramType = getDiagramType(cap.id);
-          return (
-            <section
-              key={cap.id}
-              id={cap.id}
-              className="scroll-mt-28 border-t border-white/10 pt-16"
-            >
-              {/* Capability Header */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12">
-                <div className="lg:col-span-8">
-                  <div className="font-mono text-xs text-[#E53935] font-bold uppercase tracking-widest mb-3">
-                    DISCIPLINE // {cap.number}
-                  </div>
-                  <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold uppercase tracking-tight text-white mb-4">
-                    {cap.title}
-                  </h2>
-                  <p className="font-sans text-base sm:text-lg text-[#F4F4F4] leading-relaxed max-w-2xl">
-                    {cap.summary}
-                  </p>
-                  <p className="font-mono text-xs text-[#E53935] italic mt-3">
-                    &ldquo;{cap.tagline}&rdquo;
-                  </p>
-                </div>
+      {/* ==================================================== */}
+      {/* 02. INTERACTIVE AI ARCHITECTURE PIPELINE             */}
+      {/* ==================================================== */}
+      <div className="my-20">
+        <div className="mb-8">
+          <span className="font-mono text-xs uppercase tracking-widest text-[#06B6D4] block mb-2">
+            REFERENCE PIPELINE ARCHITECTURE
+          </span>
+          <h3 className="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-white">
+            How We Architect Enterprise RAG &amp; Inference
+          </h3>
+        </div>
 
-                <div className="lg:col-span-4 flex flex-col items-start lg:items-end justify-center">
+        <AIArchitectureVisualizer />
+      </div>
+
+      {/* ==================================================== */}
+      {/* 03. INTERCONNECTED SUPPORTING DISCIPLINES            */}
+      {/* ==================================================== */}
+      <div className="my-24 pt-16 border-t border-white/10">
+        <SectionHeader
+          number="03"
+          tag="SUPPORTING DISCIPLINES"
+          title="The infrastructure foundation"
+          highlight="that powers AI deployments."
+          description="True AI capability requires deep systems engineering. We connect cloud containerization, kernel-level cybersecurity, high-throughput software, and spatial 3D visualization into a unified delivery model."
+          align="split"
+        />
+
+        <div className="space-y-24 mt-12">
+          {supportingDisciplines.map((cap) => {
+            const diagramType =
+              cap.id === "cybersecurity"
+                ? "security"
+                : cap.id === "software"
+                ? "stream"
+                : cap.id === "interactive-3d"
+                ? "spatial"
+                : "security";
+
+            return (
+              <section
+                key={cap.id}
+                id={cap.id}
+                className="scroll-mt-28 p-8 md:p-12 bg-[#0c0c14] border border-white/10 font-sans"
+              >
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between pb-6 border-b border-white/10 gap-4 mb-8">
+                  <div>
+                    <div className="font-mono text-xs text-[#06B6D4] uppercase font-bold tracking-widest mb-1">
+                      SUPPORTING DISCIPLINE // {cap.number}
+                    </div>
+                    <h2 className="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-white">
+                      {cap.title}
+                    </h2>
+                    <p className="font-mono text-xs text-[#8B5CF6] italic mt-1">
+                      &ldquo;{cap.tagline}&rdquo;
+                    </p>
+                  </div>
+
                   <MagneticButton
                     href="/contact"
-                    variant="primary"
-                    size="md"
-                    className="w-full sm:w-auto"
+                    variant="outline"
+                    size="sm"
+                    className="border-white/20 hover:border-[#8B5CF6]"
                   >
-                    CONSULT ON {cap.number}
+                    CONSULT ON {cap.title.toUpperCase()}
                   </MagneticButton>
-                  <span className="font-mono text-[10px] text-[#929292] mt-2">
-                    DIRECT ARCHITECTURAL CONSULTATION
-                  </span>
                 </div>
-              </div>
 
-              {/* Business Problems vs Engineering Solutions Grid */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
-                {/* Problems Addressed */}
-                <div className="p-8 bg-[#111111] border border-white/10 relative">
-                  <div className="flex items-center gap-2 font-mono text-xs text-[#E53935] font-bold uppercase tracking-wider mb-6 pb-4 border-b border-white/10">
-                    <AlertTriangle className="w-4 h-4" />
-                    BUSINESS &amp; ARCHITECTURAL BOTTLENECKS
+                <p className="text-sm sm:text-base text-[#F1F1F5] leading-relaxed mb-8 max-w-3xl">
+                  {cap.summary}
+                </p>
+
+                {/* Problems vs Solutions */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8 text-xs">
+                  <div className="p-6 bg-[#11111c] border-l-2 border-[#8B5CF6]">
+                    <span className="font-mono text-xs text-[#8B5CF6] uppercase font-bold block mb-3">
+                      CORE CHALLENGES ADDRESSED
+                    </span>
+                    <ul className="space-y-2.5 text-[#9494A8]">
+                      {cap.businessProblems.map((prob) => (
+                        <li key={prob} className="flex items-start gap-2">
+                          <span className="text-[#8B5CF6] font-mono">&bull;</span>
+                          <span>{prob}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <ul className="space-y-4 font-sans text-sm text-[#929292]">
-                    {cap.businessProblems.map((prob) => (
-                      <li key={prob} className="flex items-start gap-3">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#E53935] mt-2 flex-shrink-0" />
-                        <span>{prob}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
 
-                {/* Solutions Engineered */}
-                <div className="p-8 bg-[#111111] border border-white/10 relative">
-                  <div className="flex items-center gap-2 font-mono text-xs text-white font-bold uppercase tracking-wider mb-6 pb-4 border-b border-white/10">
-                    <CheckCircle2 className="w-4 h-4 text-[#E53935]" />
-                    OUR ENGINEERING SOLUTIONS
-                  </div>
-                  <ul className="space-y-4 font-sans text-sm text-[#F4F4F4]">
-                    {cap.engineeringSolutions.map((sol) => (
-                      <li key={sol} className="flex items-start gap-3">
-                        <CheckCircle2 className="w-4 h-4 text-[#E53935] mt-0.5 flex-shrink-0" />
-                        <span>{sol}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              {/* Technical Schematic / Interactive Architecture */}
-              <div className="my-10">
-                <TechDiagram
-                  type={diagramType}
-                  title={`${cap.title.toUpperCase()} — ARCHITECTURAL REFERENCE MODEL`}
-                />
-              </div>
-
-              {/* Tech Stack & Example Applications */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 p-8 bg-[#0d0d0d] border border-white/10">
-                <div>
-                  <h4 className="font-mono text-xs uppercase tracking-widest text-[#929292] mb-4">
-                    TECHNOLOGY STACK &amp; RUNTIMES
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    {cap.techStack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-3 py-1 bg-[#171717] border border-white/10 font-mono text-xs text-white"
-                      >
-                        {tech}
-                      </span>
-                    ))}
+                  <div className="p-6 bg-[#11111c] border-l-2 border-[#06B6D4]">
+                    <span className="font-mono text-xs text-[#06B6D4] uppercase font-bold block mb-3">
+                      OUR ENGINEERING SOLUTIONS
+                    </span>
+                    <ul className="space-y-2.5 text-[#F1F1F5]">
+                      {cap.engineeringSolutions.map((sol) => (
+                        <li key={sol} className="flex items-start gap-2">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#06B6D4] flex-shrink-0 mt-0.5" />
+                          <span>{sol}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
 
-                <div>
-                  <h4 className="font-mono text-xs uppercase tracking-widest text-[#929292] mb-4">
-                    PROVEN APPLICATION ARCHETYPES
-                  </h4>
-                  <ul className="space-y-2 text-xs font-sans text-[#929292]">
-                    {cap.exampleApplications.map((app) => (
-                      <li key={app} className="flex items-center gap-2">
-                        <span className="text-[#E53935] font-mono">&gt;</span>
-                        <span className="text-[#F4F4F4]">{app}</span>
-                      </li>
-                    ))}
-                  </ul>
+                {/* Tech Diagram */}
+                <div className="my-8">
+                  <TechDiagram
+                    type={diagramType}
+                    title={`${cap.title.toUpperCase()} — ARCHITECTURAL SCHEMATIC`}
+                  />
                 </div>
-              </div>
-            </section>
-          );
-        })}
+
+                {/* Tech Stack */}
+                <div className="pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[#9494A8]">STACK:</span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {cap.techStack.map((tech) => (
+                        <span key={tech} className="px-2.5 py-0.5 bg-[#161624] border border-white/10 text-white">
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </section>
+            );
+          })}
+        </div>
       </div>
 
       {/* Footer Callout */}
-      <div className="mt-24 p-12 bg-[#111111] border border-white/10 text-center flex flex-col items-center">
+      <div className="mt-20 p-12 bg-[#0d0d16] border border-white/10 text-center flex flex-col items-center">
         <h3 className="font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-white mb-4">
-          Need a multi-disciplinary technical team?
+          Need an architectural review of your AI roadmap?
         </h3>
-        <p className="font-sans text-sm text-[#929292] max-w-lg mb-8">
-          We frequently combine AI engineering with cloud hardening and custom full-stack software to
-          deliver turnkey proprietary platforms.
+        <p className="font-sans text-sm text-[#9494A8] max-w-lg mb-8 leading-relaxed">
+          We consult directly with CTOs, VP of Engineering, and technical founders to design private,
+          scalable AI infrastructure.
         </p>
-        <MagneticButton href="/contact" variant="primary" size="lg">
-          SCHEDULE AN ARCHITECTURAL REVIEW
+        <MagneticButton href="/contact" variant="primary" size="lg" className="bg-[#8B5CF6] hover:bg-[#7C3AED] border-[#8B5CF6] shadow-[0_0_24px_rgba(139,92,246,0.35)]">
+          SCHEDULE AN ARCHITECTURAL CONSULTATION
         </MagneticButton>
       </div>
     </div>

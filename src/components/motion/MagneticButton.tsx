@@ -45,9 +45,9 @@ export default function MagneticButton({
   };
 
   const sizeStyles = {
-    sm: "px-4 py-2 text-xs",
-    md: "px-6 py-3.5 text-sm",
-    lg: "px-8 py-4 text-base",
+    sm: "px-4 py-2 min-h-[40px] text-xs",
+    md: "px-6 py-3 min-h-[44px] text-sm", // 44px touch target standard
+    lg: "px-8 py-4 min-h-[50px] text-base",
   };
 
   const variantStyles = {
@@ -67,10 +67,16 @@ export default function MagneticButton({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       animate={{ x: position.x, y: position.y }}
-      transition={{ type: "spring", stiffness: 350, damping: 20 }}
-      className={`group relative inline-flex items-center justify-center font-mono font-medium tracking-wider uppercase transition-all duration-200 select-none overflow-hidden ${
+      whileTap={{ scale: disabled ? 1 : 0.96 }}
+      transition={{
+        type: "spring",
+        stiffness: 350,
+        damping: 20,
+        scale: { duration: 0.15, ease: "easeOut" },
+      }}
+      className={`group relative inline-flex items-center justify-center font-mono font-medium tracking-wider uppercase select-none overflow-hidden transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E53935] focus-visible:ring-offset-2 focus-visible:ring-offset-[#090909] ${
         sizeStyles[size]
-      } ${variantStyles[variant]} ${disabled ? "opacity-50 pointer-events-none" : "cursor-pointer"} ${className}`}
+      } ${variantStyles[variant]} ${disabled ? "opacity-50 pointer-events-none cursor-not-allowed" : ""} ${className}`}
     >
       <span className="relative z-10 flex items-center gap-2">
         {children}
@@ -85,14 +91,19 @@ export default function MagneticButton({
 
   if (href) {
     return (
-      <Link href={href} className="inline-block">
+      <Link href={href} className="inline-block focus-visible:outline-none">
         {content}
       </Link>
     );
   }
 
   return (
-    <button type={type} onClick={onClick} disabled={disabled} className="inline-block bg-transparent p-0 border-0">
+    <button
+      type={type}
+      onClick={onClick}
+      disabled={disabled}
+      className="inline-block bg-transparent p-0 border-0 focus-visible:outline-none cursor-pointer"
+    >
       {content}
     </button>
   );
