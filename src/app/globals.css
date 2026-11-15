@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --cb-bg: #090909;
+    --cb-bg-sec: #111111;
+    --cb-surface: #171717;
+    --cb-surface-hover: #1f1f1f;
+    --cb-text: #F4F4F4;
+    --cb-muted: #929292;
+    --cb-muted-dark: #4a4a4a;
+    --cb-red: #E53935;
+    --cb-red-dark: #8D1717;
+    --cb-border: rgba(255, 255, 255, 0.10);
+    --cb-border-bright: rgba(255, 255, 255, 0.22);
+    --cb-red-glow: rgba(229, 57, 53, 0.18);
+  }
+
+  * {
+    border-color: var(--cb-border);
+  }
+
+  body {
+    background-color: var(--cb-bg);
+    color: var(--cb-text);
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom typography classes */
+.font-display {
+  font-family: var(--font-space-grotesk), sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-jetbrains-mono), monospace;
+}
+
+.font-sans {
+  font-family: var(--font-inter), sans-serif;
+}
+
+/* Technical grid backgrounds */
+.bg-grid-tech {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+}
+
+.bg-grid-dense {
+  background-size: 20px 20px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+}
+
+.bg-dots-pattern {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Engineering hairline borders */
+.border-subtle {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.border-accent-subtle {
+  border-color: rgba(229, 57, 53, 0.35);
+}
+
+/* Gaussian Reveal effect classes */
+@keyframes gaussianRevealAnim {
+  0% {
+    filter: blur(24px);
+    opacity: 0;
+    transform: scale(1.04) translateY(12px);
+  }
+  100% {
+    filter: blur(0px);
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.gaussian-reveal-active {
+  animation: gaussianRevealAnim 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090909;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #222222;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E53935;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .gaussian-reveal-active {
+    animation: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
